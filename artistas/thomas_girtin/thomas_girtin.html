@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thomas Girtin | Virtual Gallery</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --color-primary: #1a1a1a;
+            --color-secondary: #b58d53;
+            --color-background: #fdfdfd;
+            --color-light: #e6e6e6;
+            --font-serif-display: 'Cinzel', serif;
+            --font-serif-body: 'Lora', serif;
+            --header-height: 80px;
+            --transition-smooth: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-serif-body);
+            background-color: var(--color-background);
+            color: var(--color-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- HEADER STYLES --- */
+        .main-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            border-bottom: 1px solid #eee;
+            z-index: 2000;
+        }
+
+        .logo a {
+            font-family: var(--font-serif-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-decoration: none;
+            color: var(--color-primary);
+            cursor: pointer;
+        }
+
+        .nav-container {
+            display: flex;
+            height: 100%;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0 25px;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .nav-link {
+            font-family: var(--font-serif-display);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            color: var(--color-primary);
+            font-weight: 700;
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--color-secondary);
+        }
+
+        /* Mobile Sidebar */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 2100;
+        }
+
+        .menu-toggle span {
+            width: 100%;
+            height: 2px;
+            background-color: var(--color-primary);
+            transition: 0.3s;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            margin-top: var(--header-height);
+            min-height: calc(100vh - var(--header-height));
+        }
+
+        /* --- DETAIL VIEW STYLES --- */
+        .detail-layout {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .detail-portrait {
+            width: 100%;
+            border: 10px solid #fff;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            object-fit: cover;
+        }
+
+        .detail-metadata {
+            background-color: #f9f9f9;
+            padding: 30px;
+            border: 1px solid #eee;
+        }
+
+        .detail-metadata h4 {
+            font-family: var(--font-serif-display);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+
+        .meta-label {
+            font-weight: 700;
+            color: #888;
+        }
+
+        .detail-main {
+            padding-top: 10px;
+        }
+
+        .detail-name {
+            font-family: var(--font-serif-display);
+            font-size: 3.5rem;
+            color: var(--color-primary);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .detail-subtitle {
+            font-family: var(--font-serif-display);
+            font-size: 1.1rem;
+            color: var(--color-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        .detail-text {
+            column-count: 2;
+            column-gap: 40px;
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 40px;
+            text-align: justify;
+        }
+
+        .detail-text p {
+            margin-bottom: 1.2em;
+        }
+
+        .drop-cap {
+            float: left;
+            font-family: var(--font-serif-display);
+            font-size: 4rem;
+            line-height: 0.8;
+            margin-right: 15px;
+            color: var(--color-secondary);
+        }
+
+        /* --- SECCIONES EXTRA (INFLUENCIAS, MENTORES, CURIOSIDADES) --- */
+        .section-block {
+            margin-bottom: 50px;
+        }
+
+        .section-block-title {
+            font-family: var(--font-serif-display);
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--color-secondary);
+            padding-left: 20px;
+            color: var(--color-primary);
+        }
+
+        .cards-grid-two {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .info-card {
+            background-color: #fafafa;
+            border: 1px solid #eee;
+            padding: 24px;
+            border-radius: 2px;
+        }
+
+        .info-card h5 {
+            font-family: var(--font-serif-display);
+            font-size: 1rem;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .curiosities-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .curiosities-list li {
+            position: relative;
+            padding-left: 28px;
+            font-size: 0.95rem;
+            color: #444;
+            line-height: 1.7;
+        }
+
+        .curiosities-list li::before {
+            content: "◆";
+            position: absolute;
+            left: 0;
+            top: 1px;
+            color: var(--color-secondary);
+            font-size: 0.85rem;
+        }
+
+        .curiosities-list strong {
+            color: var(--color-primary);
+        }
+
+        .works-section-title {
+            font-family: var(--font-serif-display);
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--color-secondary);
+            padding-left: 20px;
+        }
+
+        .works-grid-mini {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .work-mini-item {
+            aspect-ratio: 1;
+            background-color: #f0f0f0;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .work-mini-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .work-mini-item:hover {
+            opacity: 0.9;
+        }
+
+        .work-mini-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .btn-back-detail {
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #888;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .btn-back-detail:hover {
+            color: var(--color-primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #f9f9f9;
+            padding: 60px;
+            text-align: center;
+            border-top: 1px solid #eee;
+            margin-top: 60px;
+        }
+
+        footer p {
+            font-family: var(--font-serif-display);
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .nav-container {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .main-header {
+                padding: 0 20px;
+            }
+
+            .detail-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 40px 20px;
+            }
+
+            .detail-text {
+                column-count: 1;
+            }
+
+            .cards-grid-two {
+                grid-template-columns: 1fr;
+            }
+
+            .works-grid-mini {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .detail-name {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="main-header">
+        <button class="menu-toggle">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="logo">
+            <a href="../../main.html">VIRTUAL GALLERY</a>
+        </div>
+        <nav class="nav-container">
+            <div class="nav-item">
+                <a href="../../artistList.html" class="nav-link">Artistas</a>
+            </div>
+            <div class="nav-item">
+                <a href="../../main.html" class="nav-link">Colección</a>
+            </div>
+            <div class="nav-item">
+                <a href="../../contacto.html" class="nav-link">Sobre Nosotros</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="detail-layout">
+
+            <!-- Sidebar -->
+            <div class="detail-sidebar">
+                <a href="../../artistList.html" class="btn-back-detail">&larr; Volver a la Lista</a>
+                <img src="img/retrato.svg" alt="Retrato de Thomas Girtin" class="detail-portrait">
+
+                <div class="detail-metadata">
+                    <h4>Thomas Girtin</h4>
+                    <div class="meta-row"><span class="meta-label">Origen:</span> <span>Reino Unido</span></div>
+                    <div class="meta-row"><span class="meta-label">Periodo:</span> <span>1775 - 1802</span></div>
+                    <div class="meta-row"><span class="meta-label">Movimiento:</span> <span>Romanticismo</span></div>
+                    <div class="meta-row"><span class="meta-label">Técnicas:</span> <span>Acuarela, aguafuerte,
+                            aguatinta</span></div>
+
+                    <h4 style="margin-top: 25px;">Mentores</h4>
+                    <div class="meta-row"><span class="meta-label">Maestro:</span> <span>Edward Dayes</span></div>
+                    <div class="meta-row"><span class="meta-label">Patrocinador:</span> <span>Dr. Thomas Monro</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="detail-main">
+                <span class="detail-subtitle">ROMANTICISMO INGLÉS · MAESTRO DE LA ACUARELA</span>
+                <h2 class="detail-name">Thomas Girtin</h2>
+
+                <div class="detail-text">
+                    <p><span class="drop-cap">T</span>homas Girtin (Londres, 1775 – 1802) fue un pintor y grabador
+                        inglés, una de las figuras decisivas en la transformación de la acuarela en un medio artístico
+                        de pleno derecho. Nacido en Southwark, en el seno de una familia de artesanos de origen
+                        hugonote, quedó huérfano de padre siendo niño y creció junto a la catedral de San Pablo. Tras
+                        formarse como aprendiz del acuarelista topográfico Edward Dayes, debutó en la Royal Academy en
+                        1794 y muy pronto destacó por sus vistas de catedrales, abadías y castillos.</p>
+
+                    <p>Su amistad y rivalidad con J. M. W. Turner marcó su juventud: ambos coincidieron en las veladas
+                        del doctor Thomas Monro, donde copiaron paisajes de John Robert Cozens, y desarrollaron juntos
+                        un lenguaje más libre y atmosférico. Los viajes de Girtin por el norte de Inglaterra, la
+                        frontera escocesa, Gales, el oeste y Yorkshire le permitieron sustituir el dibujo coloreado por
+                        amplias manchas de color, luces dramáticas y una profunda sensibilidad romántica ante la
+                        naturaleza.</p>
+
+                    <p>En 1800 se casó con Mary Ann Borrett y alcanzó la madurez con obras como <em>The White House at
+                            Chelsea</em> (1800). Al año siguiente viajó a París, donde dibujó las vistas que se
+                        publicarían como <em>Picturesque Views in Paris</em>, y en 1802 presentó su panorama de Londres,
+                        el <em>Eidometropolis</em>. Su carrera se truncó el 9 de noviembre de 1802, cuando murió a los
+                        veintisiete años. Su influencia fue tan honda que Turner llegó a decir: <em>«Si Tom Girtin
+                            hubiera vivido, yo habría pasado hambre»</em>.</p>
+                </div>
+
+                <!-- Sección: Profesores y Mentores -->
+                <div class="section-block">
+                    <h4 class="section-block-title">Profesores y Mentores</h4>
+                    <div class="cards-grid-two">
+                        <div class="info-card">
+                            <h5>Edward Dayes (1763–1804)</h5>
+                            <p>Acuarelista topográfico y su maestro desde 1789. Le transmitió el rigor de la
+                                perspectiva, la precisión arquitectónica y el oficio de la acuarela. La relación se
+                                deterioró cuando Girtin empezó a trabajar de forma independiente, pero esa base técnica
+                                resultó fundamental para su desarrollo posterior.</p>
+                        </div>
+                        <div class="info-card">
+                            <h5>Dr. Thomas Monro (1759–1833)</h5>
+                            <p>Médico, coleccionista y protector de los jóvenes artistas. En las veladas de su casa del
+                                Adelphi, Girtin trazaba los contornos de dibujos de Cozens y otros maestros mientras
+                                Turner aplicaba los lavados: un taller informal que estimuló la invención de ambos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección: Influencias -->
+                <div class="section-block">
+                    <h4 class="section-block-title">Influencias Artísticas</h4>
+                    <div class="cards-grid-two">
+                        <div class="info-card">
+                            <h5>John Robert Cozens</h5>
+                            <p>Sus paisajes de montañas y ruinas, copiados por Girtin en casa de Monro, le mostraron
+                                cómo la luz y la atmósfera podían dotar al paisaje de una carga emocional cercana a lo
+                                sublime.</p>
+                        </div>
+                        <div class="info-card">
+                            <h5>El paisaje topográfico británico</h5>
+                            <p>La tradición de vistas de edificios y lugares pintorescos —de la que formaban parte Dayes
+                                y Paul Sandby— le dio su primer repertorio. Girtin la superó al liberar el color de la
+                                línea y convertir el paisaje en una experiencia visual autónoma.</p>
+                        </div>
+                        <div class="info-card">
+                            <h5>El viaje y la observación directa</h5>
+                            <p>Sus recorridos por Northumberland, la frontera escocesa, Gales, Devon y Yorkshire le
+                                enfrentaron a ruinas, montañas y cielos cambiantes. De sus cuadernos de viaje nacieron
+                                composiciones cada vez más amplias y ambiciosas.</p>
+                        </div>
+                        <div class="info-card">
+                            <h5>Turner y la emulación</h5>
+                            <p>La competencia con su contemporáneo J. M. W. Turner, con quien compartió formación y
+                                exposiciones, lo impulsó a ampliar el formato y la ambición de sus acuarelas, hasta
+                                equipararlas en presencia con la pintura al óleo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección: Curiosidades -->
+                <div class="section-block">
+                    <h4 class="section-block-title">Curiosidades del Autor</h4>
+                    <ul class="curiosities-list">
+                        <li>
+                            <strong>Rivales inseparables:</strong> Girtin y Turner nacieron el mismo año, trabajaron
+                            juntos en casa de Monro y expusieron en la Royal Academy. La frase que se atribuye a Turner,
+                            «Si Tom Girtin hubiera vivido, yo habría pasado hambre», resume la admiración que le
+                            profesaba.
+                        </li>
+                        <li>
+                            <strong>Un panorama gigantesco:</strong> Su <em>Eidometropolis</em>, un panorama circular de
+                            Londres de 360 grados y unos 33 metros de circunferencia, se exhibió en Londres desde agosto
+                            de 1802. La obra se perdió, pero se conservan los estudios preparatorios.
+                        </li>
+                        <li>
+                            <strong>Su único óleo:</strong> En 1801 presentó a la Royal Academy <em>Bolton Bridge</em>,
+                            su única pintura al óleo conocida, con la esperanza de ser elegido miembro asociado. No
+                            obtuvo ni un voto y la obra parece haber desaparecido en un incendio en 1816.
+                        </li>
+                        <li>
+                            <strong>Muerto a los veintisiete:</strong> Falleció en sus habitaciones del 441 de The
+                            Strand y fue enterrado en el cementerio de St Paul's, Covent Garden, con Turner entre los
+                            asistentes. Las causas de su muerte se atribuyeron al asma, la tisis o una afección
+                            cardíaca.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Catálogo de Obras -->
+                <h4 class="works-section-title">Catálogo de Obras</h4>
+                <div class="works-grid-mini">
+                    <div class="work-mini-item">
+                        <img src="https://uploads7.wikiart.org/images/thomas-girtin/the-white-house-at-chelsea-1800.jpg!Large.jpg"
+                            alt="The White House at Chelsea (La casa blanca de Chelsea), 1800">
+                    </div>
+                    <div class="work-mini-item">
+                        <img src="https://www.meisterdrucke.es/kunstwerke/1260px/Thomas_Girtin_-_Kirkstall_Abbey_Yorkshire_c1790-1802_-_%28MeisterDrucke-1135990%29.jpg">
+                    </div>
+                    <div class="work-mini-item">
+                        <img src="" alt="Interior del priorato de Lindisfarne, 1797">
+                    </div>
+                    <div class="work-mini-item">
+                        <img src="https://www.reprodart.com/kunst/thomas_girtin/Tintern-Abbey.jpg" alt="">
+                    </div>
+                    <div class="work-mini-item">
+                        <img src="https://www.meisterdrucke.es/kunstwerke/1000px/Thomas%20Girtin%20-%20Jedburgh%20Abbey%20from%20the%20River%20c1798-99%20%20-%20(MeisterDrucke-263304).jpg"
+                            alt="Abadía de Jedburgh desde el río, 1798-1799">
+                    </div>
+                    <div class="work-mini-item">
+                        <img src="img/beddgelert.svg" alt="Vista de montaña cerca de Beddgelert, 1798-1799">
+                    </div>
+                    <div class="work-mini-item">
+                        <img src="img/porte_saint_denis.svg"
+                            alt="París: Porte Saint-Denis y el bulevar Saint-Denis, 1802">
+                    </div>
+                    <div class="work-mini-item">
+                        <img src="img/bridgnorth.svg" alt="Bridgnorth, 1802">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
