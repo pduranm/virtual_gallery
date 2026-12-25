@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artículo | Édouard Manet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&family=Cinzel:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #1a1a1a;
+            --color-secondary: #b58d53;
+            --color-background: #fdfdfd;
+            --font-serif-display: 'Cinzel', serif;
+            --font-serif-body: 'Lora', serif;
+            --header-height: 80px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+        }
+
+        body {
+            font-family: var(--font-serif-body);
+            background: var(--color-background);
+            color: var(--color-primary);
+        }
+
+        a {
+            color: #000;
+            font-weight: 700;
+        }
+
+        /* HEADER */
+        .main-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            border-bottom: 1px solid #eee;
+            z-index: 3000;
+        }
+
+        /* --- HEADER STYLES --- */
+        .main-header-simple {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(255, 255, 255, 0.98);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            border-bottom: 1px solid #eee;
+            z-index: 2000;
+        }
+
+        .logo a {
+            font-family: var(--font-serif-display);
+            font-size: 1.4rem;
+            letter-spacing: 4px;
+            text-decoration: none;
+            color: #000;
+            font-weight: 700;
+        }
+
+        /* HERO SECCIÓN */
+        .collection-hero {
+            margin-top: var(--header-height);
+            padding: 80px 50px 40px;
+            text-align: center;
+        }
+
+        .collection-hero h1 {
+            font-family: var(--font-serif-display);
+            font-size: 3rem;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+        }
+
+        .collection-hero span {
+            font-family: var(--font-serif-display);
+            color: var(--color-secondary);
+            letter-spacing: 3px;
+        }
+
+        /* GRID PRINCIPAL */
+        .art-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px 30px;
+            padding: 0 50px 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        /* BLOQUES DE TEXTO (CENTRADOS Y JUSTIFICADOS) */
+        .text-separator {
+            grid-column: 1 / -1;
+            max-width: 850px;
+            margin: 40px auto;
+            text-align: justify;
+            padding: 0 20px;
+        }
+
+        .text-separator p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        /* TARJETAS DE ARTE */
+        .art-item {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .art-image-container {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background-color: #f5f5f5;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .art-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .art-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .quick-view {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 12px;
+            text-align: center;
+            font-family: var(--font-serif-display);
+            font-size: 0.7rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .art-item:hover .quick-view {
+            transform: translateY(0);
+        }
+
+        .art-meta {
+            text-align: left;
+        }
+
+        .art-artist {
+            font-family: var(--font-serif-display);
+            font-size: 0.65rem;
+            color: var(--color-secondary);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .art-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 5px 0;
+        }
+
+        .art-year {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* POSICIONAMIENTO EN HUECOS 2 Y 3 */
+        .art-item-col-2 {
+            grid-column: 2;
+        }
+
+        .art-item-col-3 {
+            grid-column: 3;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .art-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .art-item-col-2,
+            .art-item-col-3 {
+                grid-column: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .art-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .collection-hero h1 {
+                font-size: 2rem;
+            }
+
+            .art-item-col-2,
+            .art-item-col-3 {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="main-header-simple">
+        <div class="logo"><a href="/main.html">VIRTUAL GALLERY</a></div>
+    </header>
+
+
+    <main>
+        <header class="collection-hero">
+            <h1>Édouard Manet</h1>
+            <span style="color: #000; font-weight: 400;">Manet y el Realismo hacia el Impresionismo</span>
+        </header>
+
+        <section class="art-grid">
+            <div class="text-separator">
+                <p>
+                    En la primavera de <b>1863</b>, el Salón de París rechazó un lienzo titulado
+                    <i>Olympia</i>. Su autor, <b>Édouard Manet</b>, solo consiguió colgarlo en el
+                    llamado <b>Salón de los Rechazados</b>, una cita improvisada por Napoleón III
+                    para acallar las quejas de los artistas vetados. Desde el primer día, la obra
+                    provocó un disturbio silencioso: para evitar que el público la dañara, la
+                    administración tuvo que <b>colgarla muy alto y situar dos guardias armados</b>
+                    a sus pies. No era una pintura mitológica ni histórica: era una mujer desnuda
+                    que miraba al espectador con la frialdad de quien cobra una cuenta.
+                </p>
+            </div>
+            <a href="/articles/article_manet_1.html" class="art-item art-item-col-2">
+                <div class="art-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Édouard_Manet_-_Olympia_-_Google_Art_Project_3.jpg/1280px-Édouard_Manet_-_Olympia_-_Google_Art_Project_3.jpg">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Édouard Manet</p>
+                    <h2 class="art-title">Olympia</h2>
+                    <p class="art-year">1863</p>
+                </div>
+            </a>
+            <a href="#" class="art-item art-item-col-3">
+                <div class="art-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Édouard_Manet_-_Le_Déjeuner_sur_l%27herbe_%281863%29.jpg/1280px-Édouard_Manet_-_Le_Déjeuner_sur_l%27herbe_%281863%29.jpg">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Édouard Manet</p>
+                    <h2 class="art-title">El almuerzo sobre la hierba</h2>
+                    <p class="art-year">1863</p>
+                </div>
+            </a>
+
+            <div class="text-separator">
+                <p>
+                    El escándalo tenía dos frentes. El primero era la modelo: <b>Victorine Meurent</b>,
+                    la misma que posó para <i>El almuerzo sobre la hierba</i>, aparecía sin el ropaje
+                    de diosa o ninfa que la tradición exigía. Llevaba una orquídea en el cabello, una
+                    pulsera y unas zapatillas de satén, símbolos inequívocos de la
+                    <b>prostitución parisina</b> de la época. El segundo frente era todavía más
+                    humillante para la crítica: <b>un gato negro con el lomo erizado</b> se alzaba
+                    al pie de la cama, con las patas levantadas y los ojos desorbitados. La prensa
+                    convirtió al felino en el verdadero villano de la pintura: lo llamaron
+                    «el gato de las brujas», «una araña» y hasta «el demonio que corona la obra».
+                    Un animal doméstico, inocente en cualquier otro cuadro, se convirtió aquí en
+                    la cifra del vicio.
+                </p>
+            </div>
+
+            <a href="#" class="art-item art-item-col-2">
+                <div class="art-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Édouard_Manet_-_Le_fifre_%281866%29.jpg/800px-Édouard_Manet_-_Le_fifre_%281866%29.jpg">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Édouard Manet</p>
+                    <h2 class="art-title">El pífano</h2>
+                    <p class="art-year">1866</p>
+                </div>
+            </a>
+
+            <a href="#" class="art-item art-item-col-3">
+                <div class="art-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Édouard_Manet_-_Music_in_the_Tuileries_Gardens_-_National_Gallery_London.jpg/1280px-Édouard_Manet_-_Music_in_the_Tuileries_Gardens_-_National_Gallery_London.jpg">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Édouard Manet</p>
+                    <h2 class="art-title">Música en las Tullerías</h2>
+                    <p class="art-year">1862</p>
+                </div>
+            </a>
+
+            <div class="text-separator">
+                <p>
+                    Para entender por qué aquellas imágenes resultaban tan peligrosas hay que
+                    situarlas en el <b>Realismo</b> de la década de 1860. Gustave Courbet había
+                    proclamado que solo se debía pintar lo visible y lo tangible, y Manet llevó esa
+                    consigna un paso más allá: no pintó campañas heroicas ni ruinas romanas, sino
+                    la <b>vida contemporánea</b> de París. En <i>Música en las Tullerías</i> reunió
+                    en un solo lienzo a escritores, pintores y burgueses de la actualidad, sin jerarquía
+                    ni idealización. En <i>El pífano</i>, un niño soldado posó contra un fondo liso
+                    y vacío, sin paisaje ni atmósfera, con la contundencia de una estampa moderna.
+                    La técnica era tan disruptiva como el tema: <b>pinceladas planas, ausencia de
+                    claroscuro profundo y negros dominantes</b> heredados de Velázquez y Goya.
+                </p>
+            </div>
+
+            <a href="#" class="art-item art-item-col-2">
+                <div class="art-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Édouard_Manet_-_The_Spanish_Singer_-_Metropolitan_Museum_of_Art.jpg/1280px-Édouard_Manet_-_The_Spanish_Singer_-_Metropolitan_Museum_of_Art.jpg">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Édouard Manet</p>
+                    <h2 class="art-title">El cantante español</h2>
+                    <p class="art-year">1860</p>
+                </div>
+            </a>
+
+            <a href="#" class="art-item art-item-col-3">
+                <div class="art-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Édouard_Manet_-_Le_balcon_-_Google_Art_Project.jpg/1280px-Édouard_Manet_-_Le_balcon_-_Google_Art_Project.jpg">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Édouard Manet</p>
+                    <h2 class="art-title">El balcón</h2>
+                    <p class="art-year">1868-1869</p>
+                </div>
+            </a>
+
+            <div class="text-separator">
+                <p>
+                    El caso de <i>El almuerzo sobre la hierba</i> completaba el cuadro de la
+                    provocación. Dos hombres vestidos conversaban junto a una mujer desnuda que
+                    miraba de frente, mientras al fondo otra mujer se bañaba en un arroyo en una
+                    escala de proporciones imposible. La academia denunció que la escala de las
+                    figuras era «incorrecta»; el público, sin embargo, comprendió el mensaje:
+                    Manet había trasladado el <b>nu académico</b> a un picnic de la vida real.
+                    La crítica más severa lo resumió con crueldad: «¿Es esta mujer un pez que
+                    ha subido a la orilla?». Frente al escándalo, el propio Manet respondió con
+                    una frase que resume su programa: <b>«No soy lo que veo, sino lo que pinto»</b>.
+                </p>
+            </div>
+
+            <a href="#" class="art-item art-item-col-2">
+                <div class="art-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Édouard_Manet_-_Argenteuil_-_Google_Art_Project.jpg/1280px-Édouard_Manet_-_Argenteuil_-_Google_Art_Project.jpg">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Édouard Manet</p>
+                    <h2 class="art-title">Argenteuil</h2>
+                    <p class="art-year">1874</p>
+                </div>
+            </a>
+            <a href="#" class="art-item art-item-col-3">
+                <div class="art-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Édouard_Manet_-_A_Bar_at_the_Folies-Bergère_-_Google_Art_Project.jpg/1280px-Édouard_Manet_-_A_Bar_at_the_Folies-Bergère_-_Google_Art_Project.jpg">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Édouard Manet</p>
+                    <h2 class="art-title">Un bar en el Folies-Bergère</h2>
+                    <p class="art-year">1882</p>
+                </div>
+            </a>
+
+            <div class="text-separator">
+                <p>
+                    A mediados de la década de 1870, Manet se acercó al grupo de los
+                    <b>impresionistas</b> que se formaban a su alrededor. Pintó en
+                    <b>Argenteuil</b> junto a Monet, adoptó la luz de exterior, los colores puros
+                    y las pinceladas sueltas, aunque nunca expuso con ellos en sus muestras
+                    colectivas: prefería seguir concursando en el Salón oficial. Esa posición
+                    intermedia —<b>realista en el tema, impresionista en la luz</b>— es la clave
+                    de su modernidad. Su última gran obra, <i>Un bar en el Folies-Bergère</i>
+                    (1882), condensó todo su programa: el espectáculo de la vida urbana, la
+                    mercantilización de la mirada y un reflejo en el espejo que devuelve al
+                    espectador su propia condición de visitante. Manet murió en París en 1883,
+                    a los 51 años, dejando a los impresionistas la herencia de haberles abierto
+                    la puerta del arte moderno.
+                </p>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

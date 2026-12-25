@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Édouard Manet | Virtual Gallery</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --color-primary: #1a1a1a;
+            --color-secondary: #b58d53;
+            --color-background: #fdfdfd;
+            --color-light: #e6e6e6;
+            --font-serif-display: 'Cinzel', serif;
+            --font-serif-body: 'Lora', serif;
+            --header-height: 80px;
+            --transition-smooth: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-serif-body);
+            background-color: var(--color-background);
+            color: var(--color-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- HEADER STYLES --- */
+        .main-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 50px;
+            border-bottom: 1px solid #eee;
+            z-index: 2000;
+        }
+
+        .logo a {
+            font-family: var(--font-serif-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-decoration: none;
+            color: var(--color-primary);
+            cursor: pointer;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            margin-top: var(--header-height);
+            min-height: calc(100vh - var(--header-height));
+        }
+
+        /* --- DETAIL VIEW STYLES --- */
+        .detail-layout {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .detail-portrait {
+            width: 100%;
+            border: 10px solid #fff;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            object-fit: cover;
+        }
+
+        .detail-metadata {
+            background-color: #f9f9f9;
+            padding: 30px;
+            border: 1px solid #eee;
+        }
+
+        .detail-metadata h4 {
+            font-family: var(--font-serif-display);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+
+        .meta-label {
+            font-weight: 700;
+            color: #888;
+        }
+
+        .detail-main {
+            padding-top: 10px;
+        }
+
+        .detail-name {
+            font-family: var(--font-serif-display);
+            font-size: 3.5rem;
+            color: var(--color-primary);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .detail-subtitle {
+            font-family: var(--font-serif-display);
+            font-size: 1.1rem;
+            color: var(--color-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        .detail-text {
+            column-count: 2;
+            column-gap: 40px;
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 40px;
+            text-align: justify;
+        }
+
+        .detail-text p {
+            margin-bottom: 1.2em;
+        }
+
+        .drop-cap {
+            float: left;
+            font-family: var(--font-serif-display);
+            font-size: 4rem;
+            line-height: 0.8;
+            margin-right: 15px;
+            color: var(--color-secondary);
+        }
+
+        /* --- SECCIONES EXTRA (INFLUENCIAS, MENTORES, CURIOSIDADES) --- */
+        .section-block {
+            margin-bottom: 50px;
+        }
+
+        .section-block-title {
+            font-family: var(--font-serif-display);
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--color-secondary);
+            padding-left: 20px;
+            color: var(--color-primary);
+        }
+
+        .cards-grid-two {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .info-card {
+            background-color: #fafafa;
+            border: 1px solid #eee;
+            padding: 24px;
+            border-radius: 2px;
+        }
+
+        .info-card h5 {
+            font-family: var(--font-serif-display);
+            font-size: 1rem;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .curiosities-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .curiosities-list li {
+            position: relative;
+            padding-left: 28px;
+            font-size: 0.95rem;
+            color: #444;
+            line-height: 1.7;
+        }
+
+        .curiosities-list li::before {
+            content: "◆";
+            position: absolute;
+            left: 0;
+            top: 1px;
+            color: var(--color-secondary);
+            font-size: 0.85rem;
+        }
+
+        .curiosities-list strong {
+            color: var(--color-primary);
+        }
+
+        .works-section-title {
+            font-family: var(--font-serif-display);
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--color-secondary);
+            padding-left: 20px;
+        }
+
+        .works-grid-mini {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .work-mini-item {
+            aspect-ratio: 1;
+            background-color: #f0f0f0;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .work-mini-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .work-mini-item:hover {
+            opacity: 0.9;
+        }
+
+        .work-mini-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .btn-back-detail {
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #888;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .btn-back-detail:hover {
+            color: var(--color-primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #f9f9f9;
+            padding: 60px;
+            text-align: center;
+            border-top: 1px solid #eee;
+            margin-top: 60px;
+        }
+
+        footer p {
+            font-family: var(--font-serif-display);
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .main-header {
+                padding: 0 20px;
+            }
+
+            .detail-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 40px 20px;
+            }
+
+            .detail-text {
+                column-count: 1;
+            }
+
+            .cards-grid-two {
+                grid-template-columns: 1fr;
+            }
+
+            .works-grid-mini {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="logo" style="margin: 0 auto;">
+            <a href="../../index.html">VIRTUAL GALLERY</a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="detail-layout">
+            <!-- Sidebar with portrait and metadata -->
+            <aside class="detail-sidebar">
+                <a href="../../artistList.html" class="btn-back-detail">← Volver a Artistas</a>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Édouard_Manet_by_Nadar.jpg/800px-Édouard_Manet_by_Nadar.jpg" alt="Édouard Manet" class="detail-portrait">
+                
+                <div class="detail-metadata">
+                    <h4>Datos Biográficos</h4>
+                    <div class="meta-row">
+                        <span class="meta-label">Nacimiento:</span>
+                        <span>23 de enero de 1832, París</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Fallecimiento:</span>
+                        <span>30 de abril de 1883, París</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Movimiento:</span>
+                        <span>Realismo / Impresionismo</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Nacionalidad:</span>
+                        <span>Francés</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Info and Works -->
+            <section class="detail-main">
+                <h1 class="detail-name">Édouard Manet</h1>
+                <span class="detail-subtitle">Pintor francés, pionero de la modernidad artística</span>
+
+                <div class="detail-text">
+                    <p><span class="drop-cap">É</span>douard Manet (París, 23 de enero de 1832 - ibídem, 30 de abril de 1883) fue un pintor francés, reconocido por su papel fundamental en la transición del realismo al impresionismo. Aunque nunca expuso formalmente con los impresionistas en sus exposiciones colectivas, fue el líder intelectual y el mentor de una nueva generación de pintores que rompieron con los cánones estrictos del arte académico del siglo XIX.</p>
+                    <p>Nacido en el seno de una familia burguesa acomodada, Manet desafió las expectativas paternas —que le destinaban a una carrera en la marina o en la abogacía— para dedicarse por completo a la pintura. Se formó inicialmente en el taller del maestro académico Thomas Couture, pero su auténtica escuela fueron los grandes museos de Europa, donde analizó con devoción la obra de los grandes maestros del Siglo de Oro español y del Renacimiento veneciano.</p>
+                    <p>Su valentía artística desató numerosos escándalos en el París decimonónico. Obras maestras como <i>El almuerzo sobre la hierba</i> (1863) y <i>Olympia</i> (1863) subvirtieron las convenciones del desnudo y la perspectiva imperantes, trasladando la pintura de historia a los temas de la vida moderna cotidiana con un lenguaje pictórico directo y radical.</p>
+                </div>
+
+                <!-- Influencias y Estilo -->
+                <div class="section-block">
+                    <h3 class="section-block-title">Influencias y Estilo</h3>
+                    <div class="cards-grid-two">
+                        <div class="info-card">
+                            <h5>Maestros Antiguos y Arte Español</h5>
+                            <p>Manet quedó profundamente marcado por su viaje a España y el estudio de Diego Velázquez y Francisco de Goya. De ellos adoptó el uso de los contrastes marcados de luces y sombras (claroscuro simplificado) y la paleta dominada por negros profundos y grises plateados.</p>
+                        </div>
+                        <div class="info-card">
+                            <h5>Japonismo y Estampas Ukiyo-e</h5>
+                            <p>Como muchos artistas de su época, Manet sintió fascinación por el arte japonés. Las estampas ukiyo-e le inspiraron composiciones planas, recortes audaces y un rechazo por la perspectiva tradicional occidental en favor de la pura fuerza cromática y lineal.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mentores y Legado (Alumnos / Seguidores) -->
+                <div class="section-block">
+                    <h3 class="section-block-title">Mentores y Círculo de Influencia</h3>
+                    <div class="cards-grid-two">
+                        <div class="info-card">
+                            <h5>Thomas Couture (Mentor Académico)</h5>
+                            <p>Fue su profesor oficial en la década de 1850. Aunque Manet terminó distanciándose de sus rígidos métodos academicistas, el rigor técnico aprendido en su taller le otorgó una base sólida para revolucionar el arte desde dentro.</p>
+                        </div>
+                        <div class="info-card">
+                            <h5>Los Impresionistas (Seguidores y Compañeros)</h5>
+                            <p>Artistas como Claude Monet, Edgar Degas, Pierre-Auguste Renoir y Berthe Morisot vieron en Manet a su gran referente y maestro espiritual. Su apoyo incondicional impulsó el nacimiento oficial del movimiento impresionista.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Curiosidades / Aspectos destacados -->
+                <div class="section-block">
+                    <h3 class="section-block-title">Aspectos Destacados de su Vida</h3>
+                    <ul class="curiosities-list">
+                        <li><strong>El Salon des Refusés:</strong> En 1863, tras ser rechazado masivamente por el jurado oficial del Salón de París, Napoleón III permitió la creación del Salón de los Rechazados, donde <i>El almuerzo sobre la hierba</i> causó furor y controversia pública.</li>
+                        <li><strong>Relación con Berthe Morisot:</strong> Pintora impresionista clave, cuñada y gran confidente de Manet, quien posó para él en múltiples ocasiones y cuya influencia artística fue mutua y muy profunda.</li>
+                        <li><strong>Últimos años y homenaje:</strong> A pesar de sufrir graves dolores y una salud deteriorada al final de su vida, pintó su obra cumbre <i>Un bar en el Folies-Bergère</i> poco antes de fallecer a los 51 años.</li>
+                    </ul>
+                </div>
+
+                <!-- Obras Destacadas (8 cuadros) -->
+                <h3 class="works-section-title">Obras Destacadas (8 Cuadros Esenciales)</h3>
+                <div class="works-grid-mini">
+                    <div class="work-mini-item" title="El almuerzo sobre la hierba (1863)">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Édouard_Manet_-_Le_Déjeuner_sur_l%27herbe_%281863%29.jpg/1280px-Édouard_Manet_-_Le_Déjeuner_sur_l%27herbe_%281863%29.jpg" alt="El almuerzo sobre la hierba">
+                    </div>
+                    <div class="work-mini-item" title="Olympia (1863)">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Édouard_Manet_-_Olympia_-_Google_Art_Project_3.jpg/1280px-Édouard_Manet_-_Olympia_-_Google_Art_Project_3.jpg" alt="Olympia">
+                    </div>
+                    <div class="work-mini-item" title="Un bar en el Folies-Bergère (1882)">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Édouard_Manet_-_A_Bar_at_the_Folies-Bergère_-_Google_Art_Project.jpg/1280px-Édouard_Manet_-_A_Bar_at_the_Folies-Bergère_-_Google_Art_Project.jpg" alt="Un bar en el Folies-Bergère">
+                    </div>
+                    <div class="work-mini-item" title="El pífano (1866)">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Édouard_Manet_-_Le_fifre_%281866%29.jpg/800px-Édouard_Manet_-_Le_fifre_%281866%29.jpg" alt="El pífano">
+                    </div>
+                    <div class="work-mini-item" title="El cantante español (1860)">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Édouard_Manet_-_The_Spanish_Singer_-_Metropolitan_Museum_of_Art.jpg/1280px-Édouard_Manet_-_The_Spanish_Singer_-_Metropolitan_Museum_of_Art.jpg" alt="El cantante español">
+                    </div>
+                    <div class="work-mini-item" title="Música en las Tullerías (1862)">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Édouard_Manet_-_Music_in_the_Tuileries_Gardens_-_National_Gallery_London.jpg/1280px-Édouard_Manet_-_Music_in_the_Tuileries_Gardens_-_National_Gallery_London.jpg" alt="Música en las Tullerías">
+                    </div>
+                    <div class="work-mini-item" title="El balcón (1868-1869)">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Édouard_Manet_-_Le_balcon_-_Google_Art_Project.jpg/1280px-Édouard_Manet_-_Le_balcon_-_Google_Art_Project.jpg" alt="El balcón">
+                    </div>
+                    <div class="work-mini-item" title="Argenteuil (1874)">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Édouard_Manet_-_Argenteuil_-_Google_Art_Project.jpg/1280px-Édouard_Manet_-_Argenteuil_-_Google_Art_Project.jpg" alt="Argenteuil">
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+
+
+</body>
+
+</html>

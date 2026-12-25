@@ -105,7 +105,7 @@
         }
 
         .menu-toggle span {
-            width: 100%;
+            /* width: 100%; */
             height: 2px;
             background-color: var(--color-primary);
             transition: 0.3s;
@@ -303,10 +303,6 @@
             .works-grid-mini {
                 grid-template-columns: repeat(2, 1fr);
             }
-
-            .detail-name {
-                font-size: 2.5rem;
-            }
         }
     </style>
 </head>
@@ -315,48 +311,54 @@
 
     <!-- Header -->
     <header class="main-header">
-        <button class="menu-toggle">
-            <span></span><span></span><span></span>
-        </button>
         <div class="logo">
-            <a href="../../main.html">VIRTUAL GALLERY</a>
+            <a href="../../index.html">VIRTUAL GALLERY</a>
         </div>
         <nav class="nav-container">
-            <div class="nav-item">
-                <a href="../../artistList.html" class="nav-link">Artistas</a>
-            </div>
-            <div class="nav-item">
-                <a href="../../main.html" class="nav-link">Colección</a>
-            </div>
-            <div class="nav-item">
-                <a href="../../contacto.html" class="nav-link">Sobre Nosotros</a>
-            </div>
+            <div class="nav-item"><a href="../../artistList.html" class="nav-link">Artistas</a></div>
+            <div class="nav-item"><a href="../../main.html" class="nav-link">Colección</a></div>
+            <div class="nav-item"><a href="../../contacto.html" class="nav-link">Contacto</a></div>
         </nav>
+        <button class="menu-toggle" aria-label="Abrir menú">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </header>
 
-    <!-- Main Content -->
     <main class="main-content">
-
         <div class="detail-layout">
 
-            <!-- Sidebar -->
-            <div class="detail-sidebar">
-                <a href="../../artistList.html" class="btn-back-detail">&larr; Volver a la Lista</a>
-                <!-- Nadar crop from wikimedia -->
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Claude_Monet_1899_Nadar_crop.jpg/500px-Claude_Monet_1899_Nadar_crop.jpg"
-                    alt="Claude Monet" class="detail-portrait">
-
+            <!-- Sidebar with portrait and metadata -->
+            <aside class="detail-sidebar">
+                <a href="../../artistList.html" class="btn-back-detail">← Volver a Artistas</a>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Claude_Monet_1899_Nadar_crop.jpg/500px-Claude_Monet_1899_Nadar_crop.jpg" alt="Claude Monet" class="detail-portrait">
+                
                 <div class="detail-metadata">
                     <h4>Claude Monet</h4>
-                    <div class="meta-row"><span class="meta-label">Origen:</span> <span>Francia</span></div>
-                    <div class="meta-row"><span class="meta-label">Periodo:</span> <span>1840 - 1926</span></div>
-                    <div class="meta-row"><span class="meta-label">Estilo:</span> <span>Impresionismo</span></div>
+                    <div class="meta-row">
+                        <span class="meta-label">Nacimiento:</span>
+                        <span>14 de noviembre de 1840, París</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Fallecimiento:</span>
+                        <span>5 de diciembre de 1926, Giverny</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Movimiento:</span>
+                        <span>Impresionismo</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Nacionalidad:</span>
+                        <span>Frances</span>
+                    </div>
                 </div>
-            </div>
+            </aside>
 
-            <!-- Main Content -->
-            <div class="detail-main">
-                <span class="detail-subtitle">IMPRESIONISMO</span>
+            <!-- Main Info and Works -->
+            <section class="detail-main">
+                <h1 class="detail-name">Claude Monet</h1>
+                <span class="detail-subtitle">Pintor francés, líder del Impresionismo</span>
 
                 <div class="detail-text">
                     <p><span class="drop-cap">C</span>laude Monet (1840-1926) fue el líder indiscutible del periodo
@@ -380,39 +382,75 @@
                         el puente, la casa, el barco; la belleza del aire en el que están", decía.</p>
                 </div>
 
+                <!-- Sección: Influencias y Estilo -->
+                <div class="section-block">
+                    <h3 class="section-block-title">Influencias y Estilo</h3>
+                    <div class="cards-grid-two">
+                        <div class="info-card">
+                            <h5>Impresionistas franceses</h5>
+                            <p>Monet fue el líder y promotor del movimiento impresionista, trabajando codo a codo con artistas como Renoir, Pissarro y Sisley. Juntos revolucionaron el uso del color y la luz, abandonando la pincelada fina y oscura de la academia.</p>
+                        </div>
+                        <div class="info-card">
+                            <h5>Japonismo</h5>
+                            <p>Como muchos de su época, Monet coleccionó estampas ukiyo-e japonesas. Estas influyeron en su composición, uso de marcos recortados, juego de luz y sombras y su interés por capturar momentos efímeros de la vida cotidiana.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección: Mentores y Círculo de Influencia -->
+                <div class="section-block">
+                    <h3 class="section-block-title">Mentores y Círculo de Influencia</h3>
+                    <div class="cards-grid-two">
+                        <div class="info-card">
+                            <h5>Eugène Boudin (Mentor)</h5>
+                            <p>Fue quien introdujo a Monet a la pintura al aire libre (<i>en plein air</i>) cuando era joven, sentando las bases de su técnica característica.</p>
+                        </div>
+                        <div class="info-card">
+                            <h5>Los Impresionistas (Seguidores y Compañeros)</h5>
+                            <p>Artistas como Pierre-Auguste Renoir, Camille Pissarro, Alfred Sisley y Berthe Morisot fueron compañeros de movimiento. Su exposición colectiva en 1874 marcó el nacimiento oficial del impresionismo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Curiosidades -->
+                <div class="section-block">
+                    <h3 class="section-block-title">Aspectos Destacados</h3>
+                    <ul class="curiosities-list">
+                        <li><strong>El nombre del movimiento:</strong> El término "impresionismo" se originó burlonamente en 1874, cuando el crítico Louis Leroy ridiculizó <i>Impresión, sol naciente</i>, diciendo que la obra parecía solo un "borroso" o "impresión" más que una obra terminada.</li>
+                        <li><strong>Giverny y el jardín de agua:</strong> En 1883, Monet se mudó a Giverny, donde creó su famoso jardín con el puente japonés y el estanque de nenúfares, que se convirtieron en el sujeto de más de 250 de sus pinturas.</li>
+                        <li><strong>Series monumentales:</strong> Monet pintó series completas del mismo motivo en diferentes condiciones de luz: las catedrales de Rouen (30+ cuadros), los henoiales (25+ cuadros) y los nenúfares (250+ cuadros a lo largo de 40 años).</li>
+                    </ul>
+                </div>
+
                 <h4 class="works-section-title">Catálogo</h4>
                 <div class="works-grid-mini">
                     <div class="work-mini-item">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/500px-Monet_-_Impression%2C_Sunrise.jpg"
-                            alt="Impresión, sol naciente">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/500px-Monet_-_Impression%2C_Sunrise.jpg" alt="Impresión, sol naciente">
                     </div>
                     <div class="work-mini-item">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Claude_Monet_-_Le_Grand_Canal_%28W1739%29.jpg/500px-Claude_Monet_-_Le_Grand_Canal_%28W1739%29.jpg"
-                            alt="El Gran Canal, Venecia">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Claude_Monet_-_Le_Grand_Canal_%28W1739%29.jpg/500px-Claude_Monet_-_Le_Grand_Canal_%28W1739%29.jpg" alt="El Gran Canal, Venecia">
                     </div>
                     <div class="work-mini-item">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/3607_Paisaje_en_Port-Villez.jpg/500px-3607_Paisaje_en_Port-Villez.jpg"
-                            alt="Paisaje en Port-Villez">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/3607_Paisaje_en_Port-Villez.jpg/500px-3607_Paisaje_en_Port-Villez.jpg" alt="Paisaje en Port-Villez">
                     </div>
                     <!-- Correctly labeled images found in folder -->
                     <div class="work-mini-item">
-                        <img src="https://uploads4.wikiart.org/images/claude-monet/hauling-a-boat-ashore-honfleur.jpg!PinterestSmall.jpg"
-                            alt="Arrastrando un barco a la orilla">
+                        <img src="https://uploads4.wikiart.org/images/claude-monet/hauling-a-boat-ashore-honfleur.jpg!PinterestSmall.jpg" alt="Arrastrando un barco a la orilla">
                     </div>
                     <div class="work-mini-item">
-                        <img src="https://uploads8.wikiart.org/images/claude-monet/a-farmyard-in-normandy(1).jpg!PinterestSmall.jpg"
-                            alt="Una granja en Normandía">
+                        <img src="https://uploads8.wikiart.org/images/claude-monet/a-farmyard-in-normandy(1).jpg!PinterestSmall.jpg" alt="Una granja en Normandía">
                     </div>
                     <div class="work-mini-item">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Renoir-Monet_painting.png/500px-Renoir-Monet_painting.png"
-                            alt="Monet pintando en su jardín (por Renoir)">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Renoir-Monet_painting.png/500px-Renoir-Monet_painting.png" alt="Monet pintando en su jardín (por Renoir)">
                     </div>
                 </div>
-            </div>
-
+            </section>
         </div>
-
     </main>
+
+    <footer>
+        <p>&copy; 2026 Virtual Gallery. Todos los derechos reservados.</p>
+    </footer>
 
 </body>
 
