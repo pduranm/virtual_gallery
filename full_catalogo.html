@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Gallery — Archivo &amp; Genealogía del Arte</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --color-primary: #1a1a1a;
+      --color-secondary: #b58d53;
+      --color-background: #fdfdfd;
+      --color-light: #e6e6e6;
+      --font-serif-display: 'Cinzel', serif;
+      --font-serif-body: 'Lora', serif;
+      --header-height: 80px;
+      --transition-smooth: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+    }
+
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-serif-body);
+      background-color: var(--color-background);
+      color: var(--color-primary);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* --- HEADER STYLES --- */
+    .main-header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: var(--header-height);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 50px;
+      border-bottom: 1px solid #eee;
+      z-index: 2000;
+    }
+
+    .logo a {
+      font-family: var(--font-serif-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-decoration: none;
+      color: var(--color-primary);
+    }
+
+    .nav-container {
+      display: flex;
+      height: 100%;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 0 25px;
+      height: 100%;
+    }
+
+    .nav-link {
+      font-family: var(--font-serif-display);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-decoration: none;
+      color: var(--color-primary);
+      font-weight: 700;
+      transition: var(--transition-smooth);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--color-secondary);
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 20px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 100%;
+      height: 2px;
+      background-color: var(--color-primary);
+      transition: 0.3s;
+    }
+
+    /* --- MAIN PORTAL CONTAINER --- */
+    .main-content {
+      margin-top: var(--header-height);
+      min-height: calc(100vh - var(--header-height));
+      max-width: 1380px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 60px 40px 100px 40px;
+    }
+
+    /* 1. SECCIÓN HERO DE BIENVENIDA */
+    .portal-hero {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 70px auto;
+      padding-bottom: 45px;
+      border-bottom: 1px solid var(--color-light);
+    }
+
+    .portal-eyebrow {
+      font-family: var(--font-serif-display);
+      font-size: 0.78rem;
+      color: var(--color-secondary);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    .portal-title {
+      font-family: var(--font-serif-display);
+      font-size: 3.4rem;
+      letter-spacing: 2px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: var(--color-primary);
+    }
+
+    .portal-lead {
+      font-size: 1.15rem;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 30px;
+      font-style: italic;
+    }
+
+    .portal-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-serif-display);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-decoration: none;
+      color: #fff;
+      background-color: var(--color-primary);
+      padding: 16px 36px;
+      border: 1px solid var(--color-primary);
+      transition: var(--transition-smooth);
+    }
+
+    .portal-cta:hover {
+      background-color: var(--color-secondary);
+      border-color: var(--color-secondary);
+    }
+
+    /* 2. REJILLA PRINCIPAL DE ENTRADA (CSS GRID) */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 50px;
+      margin-bottom: 80px;
+      align-items: stretch;
+    }
+
+    /* Tarjeta Destacada Izquierda */
+    .feature-card {
+      background: #fff;
+      border: 1px solid #eee;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.04);
+      transition: var(--transition-smooth);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .feature-card:hover {
+      border-color: var(--color-secondary);
+      transform: translateY(-4px);
+    }
+
+    .feature-img-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #eee;
+      border-bottom: 1px solid #eee;
+    }
+
+    .feature-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .feature-card:hover .feature-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .feature-body {
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: center;
+    }
+
+    .feature-tag {
+      font-family: var(--font-serif-display);
+      font-size: 0.75rem;
+      color: var(--color-secondary);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .feature-title {
+      font-family: var(--font-serif-display);
+      font-size: 1.8rem;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .feature-desc {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    /* Columna Derecha: Accesos a Secciones Clave */
+    .portal-shortcuts {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .shortcut-card {
+      background-color: #fafafa;
+      border: 1px solid #eee;
+      padding: 30px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+      transition: var(--transition-smooth);
+    }
+
+    .shortcut-card:hover {
+      border-color: var(--color-secondary);
+      background-color: #fffdf9;
+      transform: translateX(6px);
+    }
+
+    .shortcut-icon {
+      font-size: 1.1rem;
+      color: var(--color-secondary);
+      margin-bottom: 10px;
+    }
+
+    .shortcut-title {
+      font-family: var(--font-serif-display);
+      font-size: 1.25rem;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+    }
+
+    .shortcut-desc {
+      font-size: 0.88rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* 3. EXPLORADOR DE ESCUELAS / MOVIMIENTOS */
+    .section-block-title {
+      font-family: var(--font-serif-display);
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+      border-left: 4px solid var(--color-secondary);
+      padding-left: 20px;
+      letter-spacing: 1px;
+      color: var(--color-primary);
+    }
+
+    .movements-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-bottom: 80px;
+    }
+
+    .movement-item {
+      border: 1px solid #eee;
+      background: #fafafa;
+      padding: 28px;
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition-smooth);
+    }
+
+    .movement-item:hover {
+      border-color: var(--color-secondary);
+      background: #fff;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    .movement-item h4 {
+      font-family: var(--font-serif-display);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--color-primary);
+    }
+
+    .movement-item span {
+      font-size: 0.8rem;
+      color: var(--color-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-family: var(--font-serif-display);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .movement-item p {
+      font-size: 0.88rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* 4. COLECCIÓN DESTACADA (Obras maestras) */
+    .works-grid-mini {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .work-mini-item {
+      aspect-ratio: 1;
+      background-color: #f0f0f0;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border: 5px solid #fff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      text-decoration: none;
+    }
+
+    .work-mini-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .work-mini-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .work-caption-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 12px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+      color: #fff;
+      font-family: var(--font-serif-display);
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .work-mini-item:hover .work-caption-overlay {
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #f9f9f9;
+      padding: 60px 20px;
+      text-align: center;
+      border-top: 1px solid #eee;
+    }
+
+    footer p {
+      font-family: var(--font-serif-display);
+      font-size: 0.8rem;
+      color: #888;
+      letter-spacing: 1px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .portal-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .movements-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .portal-title {
+        font-size: 2.6rem;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .nav-container {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .main-header {
+        padding: 0 20px;
+      }
+
+      .main-content {
+        padding: 40px 20px 70px 20px;
+      }
+
+      .movements-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .works-grid-mini {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .main-header-simple {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: var(--header-height);
+      background: rgba(255, 255, 255, 0.98);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Centrado para que sea responsive y limpio */
+      padding: 0 20px;
+      border-bottom: 1px solid #eee;
+      z-index: 2000;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Cabecera -->
+  <header class="main-header-simple">
+    <div class="logo"><a href="/main.html">VIRTUAL GALLERY</a></div>
+  </header>
+
+  <!-- Contenedor Principal del Portal -->
+  <main class="main-content">
+
+    <!-- 4. COLECCIÓN DE OBRAS MAESTRAS -->
+    <section>
+      <!-- <h3 class="section-block-title">Obras Fundacionales</h3> -->
+      <div class="works-grid-mini">
+
+        <a href="/periodos/romanticismo.html" class="work-mini-item">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcR5kqCGSVGL4NG6e0UG9xnBZqaEBggZwiGlLk43ksoq7E70V7FudWbuIn0bKemxVQaD9kcRRWSlBoQ3e2U"
+            alt="El caminante sobre el mar de nubes">
+          <div class="work-caption-overlay">Romanticismo</div>
+        </a>
+
+        <a href="/periodos/realismo.html" class="work-mini-item">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQoH4_tAM7EQvU5btaZYVYODj40rlt2IF64POsPNMLqiddjWWD1isz3ncC_OWLhaJpmmfnnqHnhBqCeNtM"
+            alt="The Oxbow">
+          <div class="work-caption-overlay">Realismo</div>
+        </a>
+
+        <a href="/periodos/impresionismo.html" class="work-mini-item">
+          <img
+            src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcSwbN2E_ysbh5Psfw_P3tf6jJ6EsSHQ6Ur_7Lu5zPQT6Ti1r-3CrJfDwzflirS5HsMLiLKCMJqNiwykBz0"
+            alt="Impresión, sol naciente">
+          <div class="work-caption-overlay">Impresionismo</div>
+        </a>
+
+        <a href="#" class="work-mini-item">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Le_Serment_des_Horaces_-_Jacques-Louis_David_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3692_%3B_MR_1432.jpg/1280px-Le_Serment_des_Horaces_-_Jacques-Louis_David_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3692_%3B_MR_1432.jpg" alt="La carreta de heno">
+          <div class="work-caption-overlay">Neoclasicismo</div>
+        </a>
+
+      </div>
+    </section> <br>
+    
+
+
+  </main>
+
+</body>
+
+</html>

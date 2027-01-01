@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artículo | Eugène Delacroix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&family=Cinzel:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #1a1a1a;
+            --color-secondary: #b58d53;
+            --color-background: #fdfdfd;
+            --font-serif-display: 'Cinzel', serif;
+            --font-serif-body: 'Lora', serif;
+            --header-height: 80px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+        }
+
+        body {
+            font-family: var(--font-serif-body);
+            background: var(--color-background);
+            color: var(--color-primary);
+        }
+
+        a {
+            color: #000;
+            font-weight: 700;
+        }
+
+        /* HEADER */
+        .main-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            border-bottom: 1px solid #eee;
+            z-index: 3000;
+        }
+
+        /* --- HEADER STYLES --- */
+        .main-header-simple {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(255, 255, 255, 0.98);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            border-bottom: 1px solid #eee;
+            z-index: 2000;
+        }
+
+        .logo a {
+            font-family: var(--font-serif-display);
+            font-size: 1.4rem;
+            letter-spacing: 4px;
+            text-decoration: none;
+            color: #000;
+            font-weight: 700;
+        }
+
+        /* HERO SECCIÓN */
+        .collection-hero {
+            margin-top: var(--header-height);
+            padding: 80px 50px 40px;
+            text-align: center;
+        }
+
+        .collection-hero h1 {
+            font-family: var(--font-serif-display);
+            font-size: 3rem;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+        }
+
+        .collection-hero span {
+            font-family: var(--font-serif-display);
+            color: var(--color-secondary);
+            letter-spacing: 3px;
+        }
+
+        /* GRID PRINCIPAL */
+        .art-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px 30px;
+            padding: 0 50px 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        /* BLOQUES DE TEXTO (CENTRADOS Y JUSTIFICADOS) */
+        .text-separator {
+            grid-column: 1 / -1;
+            max-width: 850px;
+            margin: 40px auto;
+            text-align: justify;
+            padding: 0 20px;
+        }
+
+        .text-separator p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        /* TARJETAS DE ARTE */
+        .art-item {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .art-image-container {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background-color: #f5f5f5;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .art-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .art-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .quick-view {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 12px;
+            text-align: center;
+            font-family: var(--font-serif-display);
+            font-size: 0.7rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .art-item:hover .quick-view {
+            transform: translateY(0);
+        }
+
+        .art-meta {
+            text-align: left;
+        }
+
+        .art-artist {
+            font-family: var(--font-serif-display);
+            font-size: 0.65rem;
+            color: var(--color-secondary);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .art-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 5px 0;
+        }
+
+        .art-year {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* POSICIONAMIENTO EN HUECOS 2 Y 3 */
+        .art-item-col-2 {
+            grid-column: 2;
+        }
+
+        .art-item-col-3 {
+            grid-column: 3;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .art-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .art-item-col-2,
+            .art-item-col-3 {
+                grid-column: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .art-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .collection-hero h1 {
+                font-size: 2rem;
+            }
+
+            .art-item-col-2,
+            .art-item-col-3 {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="main-header-simple">
+        <div class="logo"><a href="/main.html">VIRTUAL GALLERY</a></div>
+    </header>
+
+
+    <main>
+        <header class="collection-hero">
+            <h1>Eugène Delacroix</h1>
+            <span style="color: #000; font-weight: 400;">La revolución que no fue</span>
+        </header>
+
+        <section class="art-grid">
+            <div class="text-separator">
+                <p>
+                    Cuando en julio de <b>1830</b> París se levantó en barricadas, los pintores franceses tenían
+                    todavía grabado en la memoria el modelo fundacional de toda pintura revolucionaria: la
+                    <b>Libertad</b> de 1789, un dios alado con casco romano, encadenando tiranos y coronado por el
+                    gorro frigio. Era un lenguaje heredado de la Antigüedad, impuesto por la academia y depurado
+                    durante sesenta años de repetición.
+                    <br>El joven <b>Eugène Delacroix</b>, sin embargo, se atrevió a pintar algo mucho más
+                    incómodo: una mujer de carne y hueso, con el pecho desnudo y el brazo levantado, que no era una
+                    alegoría inmortal sino una parisina cualquiera convertida, un solo día, en símbolo de una
+                    nación. Esa obra, <b>La Libertad guiando al pueblo</b>, no celebraba la Revolución de 1789: celebraba
+                    una revolución que nadie había pedido y que terminó siendo, como tantas, una restauración
+                    disfrazada de triunfo.
+                </p>
+            </div>
+            <a href="/artistas/delacroix/obras/libertad_1830.html" class="art-item art-item-col-2">
+                <div class="art-image-container">
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Eug%C3%A8ne_Delacroix_-_Le_28_Juillet._La_Libert%C3%A9_guidant_le_peuple.jpg/1280px-Eug%C3%A8ne_Delacroix_-_Le_28_Juillet._La_Libert%C3%A9_guidant_le_peuple.jpg">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Eugène Delacroix</p>
+                    <h2 class="art-title">La Libertad guiando al pueblo</h2>
+                    <p class="art-year">1830</p>
+                </div>
+            </a>
+            <a href="#" class="art-item art-item-col-3">
+                <div class="art-image-container">
+                    <img
+                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Eug%C3%A8ne_Delacroix_-_Christ_on_the_Sea_of_Galilee_-_Google_Art_Project.jpg/960px-Eug%C3%A8ne_Delacroix_-_Christ_on_the_Sea_of_Galilee_-_Google_Art_Project.jpg"
+                        alt="Cristo en el mar de Galilea">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Eugène Delacroix</p>
+                    <h2 class="art-title">Cristo en el mar de Galilea</h2>
+                    <p class="art-year">1854</p>
+                </div>
+            </a>
+
+            <div class="text-separator">
+                <p>
+                    Delacroix nació en <b>1798</b>, apenas nueve años después del Terror, y creció en una Francia
+                    donde la memoria de la Revolución ya estaba siendo administrada por el poder. Su generación no
+                    conoció la guillotina, sino sus consecuencias: el imperio de Napoleón, la restauración de los
+                    Borbones y una monarquía que hablaba de libertad mientras encarcelaba a los periodistas. El
+                    joven pintor se formó en el taller de Pierre-Narcisse Guérin, junto a un compañero de clases
+                    que cambiaría la historia de la pintura: <b>Théodore Géricault</b>.
+                    <br>Fue Géricault quien le mostró, con <b>La balsa de la Medusa</b> (1819), que un cuadro podía
+                    ser tan peligroso como un panfleto. Delacroix respondió en 1822 con <b>La barca de Dante</b>,
+                    donde la condena dantesca se sirve de un lenguaje pictórico que ya no imita a Rafael: el color
+                    vibra, la pincelada respira, el horror tiene textura. La obra causó sensación en el Salón y
+                    consolidó a Delacroix como la gran alternativa al orden neoclásico.
+                </p>
+            </div>
+
+            <a href="#" class="art-item art-item-col-2">
+                <div class="art-image-container">
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Eug%C3%A8ne_Delacroix_-_La_Gr%C3%A8ce_sur_les_ruines_de_Missolonghi.jpg"
+                        alt="Grecia en las ruinas de Missolonghi">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Eugène Delacroix</p>
+                    <h2 class="art-title">Grecia en las ruinas de Missolonghi</h2>
+                    <p class="art-year">1826</p>
+                </div>
+            </a>
+
+            <a href="#" class="art-item art-item-col-3">
+                <div class="art-image-container">
+                    <img
+                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Eug%C3%A8ne_Ferdinand_Victor_Delacroix_013.jpg/960px-Eug%C3%A8ne_Ferdinand_Victor_Delacroix_013.jpg"
+                        alt="El asesinato del obispo de Lieja">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Eugène Delacroix</p>
+                    <h2 class="art-title">El asesinato del obispo de Lieja</h2>
+                    <p class="art-year">h. 1827</p>
+                </div>
+            </a>
+
+            <div class="text-separator">
+                <p>
+                    El verdadero campo de batalla de Delacroix, sin embargo, no fue el lienzo sino la teoría. Frente
+                    a él se alzaba <b>Jean-Auguste-Dominique Ingres</b>, el heredero declarado de Rafael y guardián
+                    del dogma académico: el dibujo como virtud, la línea como razón, el color como mero relleno.
+                    La rivalidad entre ambos llegó al ridículo en el Salón de <b>1827</b>, donde Ingres presentó
+                    <b>L'Apothéose d'Homère</b> mientras Delacroix colgaba <b>La muerte de Sardanápalo</b>, un
+                    remolino de cuerpos, joyas y sangre sobre una cama roja que parecía escrita con pinceladas de
+                    sangre viva.
+                    <br>La crítica de la época lo dijo sin rodeos: aquello era <b>"un crimen pictórico"</b>. No
+                    había dioses limpios, ni contornos perfectos, ni moraleja fácil. Había destrucción, deseo,
+                    color y vértigo. Delacroix no negaba la tradición —estudiaba a Rubens, Tiziano y Veronese con
+                    devoción—, pero la ponía al servicio de la emoción y no de la norma. Con él, la pintura francesa
+                    dejó de mirar hacia Grecia para empezar a mirar hacia el presente.
+                </p>
+            </div>
+
+            <a href="#" class="art-item art-item-col-2">
+                <div class="art-image-container">
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Eug%C3%A8ne_Delacroix_-_The_Women_of_Algiers%2C_1834.jpg/960px-Eug%C3%A8ne_Delacroix_-_The_Women_of_Algiers%2C_1834.jpg"
+                        alt="Mujeres de Argel en su apartamento">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Eugène Delacroix</p>
+                    <h2 class="art-title">Mujeres de Argel en su apartamento</h2>
+                    <p class="art-year">1834</p>
+                </div>
+            </a>
+
+            <a href="#" class="art-item art-item-col-3">
+                <div class="art-image-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Eugene_delacroix.jpg"
+                        alt="Autorretrato de Eugène Delacroix">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Eugène Delacroix</p>
+                    <h2 class="art-title">Autorretrato</h2>
+                    <p class="art-year">1837</p>
+                </div>
+            </a>
+
+            <div class="text-separator">
+                <p>
+                    Los tres días de julio de 1830 vieron caer a <b>Carlos X</b>, el último rey absolutista, y abrir
+                    paso a un gobierno "liberal" encabezado por Felipe de Orleans. Delacroix, que según su propio
+                    diario observó los combates desde las ventanas de la ciudad y se indignó con la represión
+                    realista, no participó en las barricadas pero sí en la traducción pictórica de lo ocurrido. Su
+                    cuadro, terminado ese mismo otoño, recuerda los hechos del <b>28 de julio</b> y no los de
+                    <b>1789</b>: no hay rey decapitado ni asalto a la Bastilla, hay barro, humo, cadáveres apilados
+                    y ciudadanos con rifles.
+                    <br>Ahí está la ironía central de la obra. Aquella "revolución" no abolió la monarquía: la
+                    cambió de manos. Aquel nuevo régimen pronto gobernará con censura, disolverá la Guardia
+                    Nacional y olvidará a los obreros que habían muerto en las barricadas. Delacroix pintó, sin
+                    saberlo del todo, el retrato de una esperanza ya traicionada: la libertad avanza, pero detrás
+                    de ella queda un campo sembrado de cadáveres anónimos que nadie va a reclamar.
+                </p>
+            </div>
+
+            <a href="#" class="art-item art-item-col-2">
+                <div class="art-image-container">
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Hamlet_und_Horatio_auf_dem_Friedhof_%28Eug%C3%A8ne_Ferdinand_Victor_Delacroix%29.jpg/960px-Hamlet_und_Horatio_auf_dem_Friedhof_%28Eug%C3%A8ne_Ferdinand_Victor_Delacroix%29.jpg"
+                        alt="">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Eugène Delacroix</p>
+                    <h2 class="art-title">Hamlet y Horacio en el cementerio</h2>
+                    <p class="art-year">1839</p>
+                </div>
+            </a>
+
+            <a href="#" class="art-item art-item-col-3">
+                <div class="art-image-container">
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/a/a5/J%C3%BCdische_Hochzeit_in_Marokko-1024.jpg"
+                        alt="Boda judía en Marruecos">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Eugène Delacroix</p>
+                    <h2 class="art-title">Boda judía en Marruecos</h2>
+                    <p class="art-year">1839</p>
+                </div>
+            </a>
+
+            <div class="text-separator">
+                <p>
+                    Y luego llegó el escándalo. La crítica conservadora no supo qué hacer con aquella figura
+                    central: una mujer con el brazo derecho en alto, la cabeza de perfil y el <b>pecho izquierdo
+                    al descubierto</b>. El gesto era, en teoría, el de la Antigüedad clásica —la Victoria griega,
+                    la diosa Roma—, pero el cuerpo era irreductiblemente contemporáneo, sucio de hollín y salpicado
+                    de pólvora. Los caricaturistas de la época no perdieron el tiempo: la bautizaron como una
+                    "Amazona de las barricadas", una lavandera de mala vida e incluso, en los gabinetes de
+                    satiristas más virulentos, le reprocharon algo que ningún lienzo académico habría tolerado
+                    jamás: el <b>vello bajo el brazo</b> levantado.
+                    <br>El detalle, diminuto, se convirtió en el centro de la tormenta. Que una alegoría de la
+                    Libertad tuviera vello axilar era, para el gusto del siglo <b>XIX</b>, una indecencia sin
+                    nombre: revelaba que aquella Libertad no era una diosa inmaterial, sino una mujer real, con
+                    cuerpo, con pelo, con biología. La academia había aceptado pechos descubiertos durante
+                    siglos —siempre que fueran de mármol, lisos y eternos—, pero un cuerpo femenino que se
+                    pareciera demasiado a una persona viva resultaba intolerable. El vello bajo el brazo no era
+                    una mancha: era una declaración de independencia contra el idealismo, y por eso dolió tanto.
+                </p>
+            </div>
+
+            <a href="#" class="art-item art-item-col-2">
+                <div class="art-image-container">
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Eug%C3%A8ne_Delacroix_-_The_Entry_of_the_Crusaders_into_Constantinople_-_WGA6202.jpg/960px-Eug%C3%A8ne_Delacroix_-_The_Entry_of_the_Crusaders_into_Constantinople_-_WGA6202.jpg"
+                        alt="La entrada de los cruzados en Constantinopla">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Eugène Delacroix</p>
+                    <h2 class="art-title">La entrada de los cruzados en Constantinopla</h2>
+                    <p class="art-year">1840</p>
+                </div>
+            </a>
+
+            <a href="#" class="art-item art-item-col-3">
+                <div class="art-image-container">
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/1/1f/La_justice_de_Trajan.jpg"
+                        alt="">
+                    <div class="quick-view">DETALLES</div>
+                </div>
+                <div class="art-meta">
+                    <p class="art-artist">Eugène Delacroix</p>
+                    <h2 class="art-title">La justicia de Trajano</h2>
+                    <p class="art-year">1840</p>
+                </div>
+            </a>
+
+            <div class="text-separator">
+                <p>
+                    La suerte del cuadro fue tan revolucionaria como su imagen. Comprado por el Estado, no ocupó un
+                    lugar de honor: fue trasladado al <b>Museo de Luxembourg</b>, almacenado, retirado de la vista
+                    del público durante años y considerado demasiado delicado para ser mostrado junto a las obras
+                    oficiales. La monarquía de julio prefería no recordar que había subido al trazo sobre
+                    cadáveres. En <b>1855</b>, diez años después de la muerte del pintor, la obra reapareció en la
+                    Exposición Universal de París; poco después pasó al <b>Museo del Louvre</b>, donde permanece
+                    hoy convertida en uno de los iconos visuales más reproducidos del planeta, presente desde
+                    carteles partidarios hasta pasaportes y monedas europeas.
+                    <br>Delacroix murió en <b>1863</b>, el mismo año en que el Salón de los Rechazados inauguraba
+                    la era moderna con Courbet y Manet. Nunca llegó a ver la pintura impresionista que brotaría de
+                    sus teorías sobre el color y la luz, pero había sentado las bases: la pincelada visible, la
+                    mezcla óptica, la emoción por encima del tema. Su diario íntimo, publicado póstumamente, sigue
+                    siendo uno de los textos más lúcidos que un artista haya escrito sobre su propio oficio.
+                </p>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

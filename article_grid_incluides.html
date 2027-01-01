@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Gallery — Página Principal</title>
+
+  <!-- Google Fonts: Cinzel y Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vgPrimary: '#1a1a1a',
+            vgSecondary: '#b58d53',
+            vgBackground: '#fdfdfd',
+            vgLight: '#e6e6e6',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            body: ['Lora', 'serif'],
+          },
+          letterSpacing: {
+            widestPlus: '0.25em',
+            mega: '0.35em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Transiciones suaves del Navbar Lateral */
+    .sidebar-transition {
+      transition: width 0.4s cubic-bezier(0.2, 1, 0.3, 1), transform 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+    }
+    .nav-label-transition {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    
+    /* Efecto hover en tarjetas de acceso directo */
+    .hub-card {
+      transition: all 0.35s cubic-bezier(0.2, 1, 0.3, 1);
+    }
+    .hub-card:hover {
+      border-color: #b58d53;
+      transform: translateY(-4px);
+      box-shadow: 0 14px 35px rgba(181, 141, 83, 0.12);
+    }
+    .hub-card:hover .hub-arrow {
+      color: #b58d53;
+      transform: translateX(5px);
+    }
+  </style>
+</head>
+<body class="bg-vgBackground text-vgPrimary font-body antialiased selection:bg-vgSecondary selection:text-white flex min-h-screen overflow-x-hidden">
+  <aside 
+    id="sidebar" 
+    class="sidebar-transition hidden md:flex flex-col justify-between fixed top-0 left-0 h-screen z-50 bg-white border-r border-vgLight w-64 shadow-[4px_0_24px_rgba(0,0,0,0.02)] select-none"
+  >
+    <!-- Cabecera del Sidebar con Logo y Botón de Colapso -->
+    <div>
+      <div class="h-20 border-b border-vgLight flex items-center justify-between px-6">
+        <a href="/" class="flex items-center gap-3 overflow-hidden">
+
+          <span class="sidebar-text nav-label-transition font-display text-base font-bold tracking-widest text-vgPrimary uppercase whitespace-nowrap">
+            Virtual Gallery
+          </span>
+        </a>
+
+        <!-- Botón para alternar ancho (Expand / Collapse) -->
+        <button 
+          onclick="toggleSidebar()" 
+          id="collapse-btn"
+          aria-label="Plegar barra lateral"
+          class="text-neutral-400 hover:text-vgSecondary transition-colors p-1"
+        >
+          <svg class="w-5 h-5 transition-transform duration-300" id="collapse-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path>
+          </svg>
+        </button>
+      </div>
+      <nav class="py-6 flex flex-col gap-1.5 px-3">
+        
+        <a href="/" class="flex items-center gap-4 px-3 py-3 rounded-sm border-l-2 border-vgSecondary bg-[#fafafa] text-vgSecondary font-display text-xs uppercase tracking-widest font-bold group transition-all">
+          <span class="w-6 text-center text-sm font-display">◆</span>
+          <span class="sidebar-text nav-label-transition whitespace-nowrap">Página Principal</span>
+        </a>
+
+        <a href="main_periodos.html" class="flex items-center gap-4 px-3 py-3 rounded-sm border-l-2 border-transparent text-neutral-600 hover:text-vgPrimary hover:bg-neutral-50 hover:border-vgLight font-display text-xs uppercase tracking-widest font-semibold group transition-all">
+          <span class="w-6 text-center text-sm text-neutral-400 group-hover:text-vgSecondary transition-colors font-display">01</span>
+          <span class="sidebar-text nav-label-transition whitespace-nowrap">Periodos</span>
+        </a>
+
+        <!-- Enlace 3: Escuela del Río Hudson -->
+        <a href="" class="flex items-center gap-4 px-3 py-3 rounded-sm border-l-2 border-transparent text-neutral-600 hover:text-vgPrimary hover:bg-neutral-50 hover:border-vgLight font-display text-xs uppercase tracking-widest font-semibold group transition-all">
+          <span class="w-6 text-center text-sm text-neutral-400 group-hover:text-vgSecondary transition-colors font-display">02</span>
+          <span class="sidebar-text nav-label-transition whitespace-nowrap">Artistas</span>
+        </a>
+
+        <!-- Enlace 4: Barbizon & Plenairismo -->
+        <a href="/escuelas/barbizon" class="flex items-center gap-4 px-3 py-3 rounded-sm border-l-2 border-transparent text-neutral-600 hover:text-vgPrimary hover:bg-neutral-50 hover:border-vgLight font-display text-xs uppercase tracking-widest font-semibold group transition-all">
+          <span class="w-6 text-center text-sm text-neutral-400 group-hover:text-vgSecondary transition-colors font-display">03</span>
+          <span class="sidebar-text nav-label-transition whitespace-nowrap">Escuela Barbizon</span>
+        </a>
+
+        <!-- Enlace 5: Revista & Ensayos -->
+        <a href="/revista" class="flex items-center gap-4 px-3 py-3 rounded-sm border-l-2 border-transparent text-neutral-600 hover:text-vgPrimary hover:bg-neutral-50 hover:border-vgLight font-display text-xs uppercase tracking-widest font-semibold group transition-all">
+          <span class="w-6 text-center text-sm text-neutral-400 group-hover:text-vgSecondary transition-colors font-display">04</span>
+          <span class="sidebar-text nav-label-transition whitespace-nowrap">Revista de Sala</span>
+        </a>
+
+        <!-- Enlace 6: Obras en Colección -->
+        <a href="/coleccion" class="flex items-center gap-4 px-3 py-3 rounded-sm border-l-2 border-transparent text-neutral-600 hover:text-vgPrimary hover:bg-neutral-50 hover:border-vgLight font-display text-xs uppercase tracking-widest font-semibold group transition-all">
+          <span class="w-6 text-center text-sm text-neutral-400 group-hover:text-vgSecondary transition-colors font-display">05</span>
+          <span class="sidebar-text nav-label-transition whitespace-nowrap">Obras Maestras</span>
+        </a>
+
+      </nav>
+    </div>
+
+    <!-- Pie del Sidebar -->
+    <div class="p-4 border-t border-vgLight text-[0.68rem] font-display uppercase tracking-widest text-neutral-400 overflow-hidden whitespace-nowrap">
+      <span class="sidebar-text block font-bold text-vgPrimary mb-0.5">Archivo Activo</span>
+      <span class="sidebar-text text-vgSecondary block">2026 • Catálogo V.4</span>
+    </div>
+  </aside>
+
+  <!-- ================= 2. CONTENIDO PRINCIPAL (MAIN WORKSPACE) ================= -->
+  <div id="main-content" class="flex-1 md:ml-64 transition-all duration-400 flex flex-col justify-between min-h-screen">
+
+    <main class="max-w-[1380px] w-full mx-auto px-6 sm:px-10 lg:px-14 pt-10 pb-16">
+
+      <!-- Barra de Estado / Fecha y Accesibilidad Rápida -->
+      <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-vgPrimary pb-6 mb-10 gap-4">
+        <div>
+          <span class="text-xs font-display tracking-widestPlus uppercase text-vgSecondary font-bold block mb-1">
+            Consola Central del Archivo
+          </span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-vgPrimary">
+            Directorio de Salas e Influencias
+          </h1>
+        </div>
+        <div class="text-xs font-display uppercase tracking-widest text-neutral-500 text-left sm:text-right">
+          <span>Registro Histórico</span>
+          <span class="block text-vgPrimary font-semibold">1780 — 1890</span>
+        </div>
+      </header>
+
+      <!-- HERO DE LANZAMIENTO / PIEZA DESTACADA DEL DÍA -->
+      <section class="border border-neutral-200 bg-white p-6 sm:p-8 mb-12 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <div class="lg:col-span-7 aspect-[16/9] overflow-hidden bg-neutral-100 border-[6px] border-white shadow-md relative group">
+            <img 
+              src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcT19XR6XrJUw-opJkY0Mwicz5kZKtUBFNvouy-rxGCgAvdOkzH0H-iHASEG87bI3O2a5hldhLTuoU9WCZE" 
+              alt="The Oxbow por Thomas Cole"
+              class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            >
+            <div class="absolute top-3 left-3 bg-white/95 px-3 py-1 text-[0.65rem] font-display uppercase tracking-widest text-vgPrimary font-bold border border-neutral-200">
+              Obra de Apertura
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col justify-center">
+            <span class="text-xs font-display tracking-widestPlus uppercase text-vgSecondary font-bold block mb-2">
+              Monografía Clave
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-vgPrimary leading-tight mb-3">
+              Thomas Cole: The Oxbow (1836)
+            </h2>
+            <p class="text-sm text-neutral-600 font-body leading-relaxed mb-6">
+              El meandro del río Connecticut dividido entre la tormenta salvaje y el cultivo humano: la fundación visual de la Escuela del Río Hudson.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a href="/artistas/thomas-cole" class="py-3 px-6 bg-vgPrimary text-white font-display text-xs uppercase tracking-widest font-bold hover:bg-vgSecondary transition-colors">
+                Entrar a la Sala &rarr;
+              </a>
+              <a href="/escuelas/rio-hudson" class="py-3 px-6 border border-vgPrimary text-vgPrimary font-display text-xs uppercase tracking-widest font-bold hover:bg-vgPrimary hover:text-white transition-colors">
+                Ver Genealogía
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CUADRÍCULA DE ACCESOS DIRECTOS PRINCIPALES (PORTAL HUB CARDS) -->
+      <section class="mb-14">
+        <div class="flex justify-between items-baseline border-b border-vgLight pb-3 mb-6">
+          <h3 class="font-display text-sm uppercase tracking-widest font-bold text-vgPrimary">
+            Salas &amp; Módulos Fundacionales
+          </h3>
+          <span class="text-xs font-display uppercase tracking-widest text-neutral-400">4 Secciones Clave</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Acceso 01: Árbol Genealógico -->
+          <a href="/genealogia" class="hub-card bg-white border border-neutral-200 p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="font-display text-2xl font-bold text-neutral-200 group-hover:text-vgSecondary transition-colors">I</span>
+                <span class="px-2 py-0.5 bg-[#fafafa] border border-neutral-200 text-[0.65rem] font-display uppercase tracking-widest text-neutral-500 font-semibold">
+                  Grafo Interactivo
+                </span>
+              </div>
+              <h4 class="font-display text-xl font-bold text-vgPrimary mb-2">
+                Árbol de Influencias Pictóricas
+              </h4>
+              <p class="text-sm text-neutral-600 font-body leading-relaxed mb-6">
+                Recorre la jerarquía de maestros y discípulos: desde Jacques-Louis David y Corot hasta la ruptura lumínica de Manet, Monet y Renoir.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-vgLight flex justify-between items-center text-xs font-display uppercase tracking-widest font-bold text-vgPrimary">
+              <span>Abrir Diagrama Completo</span>
+              <span class="hub-arrow transition-transform duration-300">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- Acceso 02: Escuela del Río Hudson -->
+          <a href="/escuelas/rio-hudson" class="hub-card bg-white border border-neutral-200 p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="font-display text-2xl font-bold text-neutral-200 group-hover:text-vgSecondary transition-colors">II</span>
+                <span class="px-2 py-0.5 bg-[#fafafa] border border-neutral-200 text-[0.65rem] font-display uppercase tracking-widest text-neutral-500 font-semibold">
+                  Paisajismo Sagrado
+                </span>
+              </div>
+              <h4 class="font-display text-xl font-bold text-vgPrimary mb-2">
+                Escuela del Río Hudson
+              </h4>
+              <p class="text-sm text-neutral-600 font-body leading-relaxed mb-6">
+                La conquista del territorio virgen en tres generaciones: Thomas Cole, Frederic Edwin Church, Asher Brown Durand y los maestros luministas.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-vgLight flex justify-between items-center text-xs font-display uppercase tracking-widest font-bold text-vgPrimary">
+              <span>Ver Monografía &amp; Alumnos</span>
+              <span class="hub-arrow transition-transform duration-300">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- Acceso 03: Barbizon y Plenairismo -->
+          <a href="/escuelas/barbizon" class="hub-card bg-white border border-neutral-200 p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="font-display text-2xl font-bold text-neutral-200 group-hover:text-vgSecondary transition-colors">III</span>
+                <span class="px-2 py-0.5 bg-[#fafafa] border border-neutral-200 text-[0.65rem] font-display uppercase tracking-widest text-neutral-500 font-semibold">
+                  Luz de Fontainebleau
+                </span>
+              </div>
+              <h4 class="font-display text-xl font-bold text-vgPrimary mb-2">
+                Escuela de Barbizon
+              </h4>
+              <p class="text-sm text-neutral-600 font-body leading-relaxed mb-6">
+                La salida del taller parisino hacia el bosque: Corot, Rousseau, Daubigny y Millet en la búsqueda pionera de la atmósfera natural.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-vgLight flex justify-between items-center text-xs font-display uppercase tracking-widest font-bold text-vgPrimary">
+              <span>Explorar Movimiento</span>
+              <span class="hub-arrow transition-transform duration-300">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- Acceso 04: Revista & Crítica Pictórica -->
+          <a href="/revista" class="hub-card bg-white border border-neutral-200 p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="font-display text-2xl font-bold text-neutral-200 group-hover:text-vgSecondary transition-colors">IV</span>
+                <span class="px-2 py-0.5 bg-[#fafafa] border border-neutral-200 text-[0.65rem] font-display uppercase tracking-widest text-neutral-500 font-semibold">
+                  Crítica Editorial
+                </span>
+              </div>
+              <h4 class="font-display text-xl font-bold text-vgPrimary mb-2">
+                Revista &amp; Ensayos de Sala
+              </h4>
+              <p class="text-sm text-neutral-600 font-body leading-relaxed mb-6">
+                Textos críticos, correspondencia epistolar entre artistas, análisis pormenorizados de pigmentos y artículos de catalogación.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-vgLight flex justify-between items-center text-xs font-display uppercase tracking-widest font-bold text-vgPrimary">
+              <span>Leer Ensayos Recientes</span>
+              <span class="hub-arrow transition-transform duration-300">&rarr;</span>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- REGISTRO / CINTA DE ÚLTIMOS FONDOS CATALOGADOS -->
+      <section class="border-t border-vgLight pt-8">
+        <div class="flex justify-between items-baseline mb-6">
+          <span class="text-xs font-display uppercase tracking-widest text-vgSecondary font-bold">
+            Fondos en Alta Definición
+          </span>
+          <a href="/coleccion" class="text-xs font-display uppercase tracking-widest text-neutral-500 hover:text-vgPrimary transition-colors">
+            Ver Colección Completa &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <a href="/obras/the-oxbow" class="group block border border-neutral-200 bg-white p-3 hover:border-vgSecondary transition-colors">
+            <div class="aspect-square bg-neutral-100 overflow-hidden mb-2">
+              <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcT19XR6XrJUw-opJkY0Mwicz5kZKtUBFNvouy-rxGCgAvdOkzH0H-iHASEG87bI3O2a5hldhLTuoU9WCZE" alt="The Oxbow" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <span class="font-display text-xs font-bold block text-vgPrimary truncate">The Oxbow (1836)</span>
+            <span class="text-[0.7rem] font-body italic text-neutral-500">Thomas Cole</span>
+          </a>
+
+          <a href="/obras/corazon-andes" class="group block border border-neutral-200 bg-white p-3 hover:border-vgSecondary transition-colors">
+            <div class="aspect-square bg-neutral-100 overflow-hidden mb-2">
+              <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcSUO7FTlWPF8tT7D7oNX413Gqq8r7Wh0RmHoiTBZkWjarj1wMPlauqvTC_2dwPqmRVqA3dKp9zkTOezS1A" alt="The Heart of the Andes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <span class="font-display text-xs font-bold block text-vgPrimary truncate">Heart of the Andes</span>
+            <span class="text-[0.7rem] font-body italic text-neutral-500">Frederic E. Church</span>
+          </a>
+
+          <a href="/obras/lake-george" class="group block border border-neutral-200 bg-white p-3 hover:border-vgSecondary transition-colors">
+            <div class="aspect-square bg-neutral-100 overflow-hidden mb-2">
+              <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcTB4CRImM-Tq9ugl-YN2et2jXbNBrUSCR-dEPLb3DGQaRiRc8UjMttOQsOUVzenWyvXsw7XHdgTw8N57uE" alt="Lake George" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <span class="font-display text-xs font-bold block text-vgPrimary truncate">Lake George (1869)</span>
+            <span class="text-[0.7rem] font-body italic text-neutral-500">John F. Kensett</span>
+          </a>
+
+          <a href="/obras/sol-naciente" class="group block border border-neutral-200 bg-white p-3 hover:border-vgSecondary transition-colors">
+            <div class="aspect-square bg-neutral-100 overflow-hidden mb-2">
+              <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcSwbN2E_ysbh5Psfw_P3tf6jJ6EsSHQ6Ur_7Lu5zPQT6Ti1r-3CrJfDwzflirS5HsMLiLKCMJqNiwykBz0" alt="Impression, soleil levant" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <span class="font-display text-xs font-bold block text-vgPrimary truncate">Soleil Levant (1872)</span>
+            <span class="text-[0.7rem] font-body italic text-neutral-500">Claude Monet</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER DE CONSOLA -->
+    <footer class="border-t border-vgLight bg-[#fafafa] py-8 px-6 text-xs font-display uppercase tracking-widest text-neutral-500">
+      <div class="max-w-[1380px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div>
+          <strong class="text-vgPrimary">Virtual Gallery</strong> — Consola Central &copy; 2026
+        </div>
+        <div class="text-vgSecondary">
+          Registro de Historia del Arte &amp; Genealogía Visual
+        </div>
+        <div>
+          Edición Abierta
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- SCRIPT PARA COLAPSAR/EXPANDIR EL SIDEBAR EN PC -->
+  <script>
+    let isCollapsed = false;
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const mainContent = document.getElementById('main-content');
+      const collapseIcon = document.getElementById('collapse-icon');
+      const textElements = document.querySelectorAll('.sidebar-text');
+
+      isCollapsed = !isCollapsed;
+
+      if (isCollapsed) {
+        // Modo Compacto (Solo Iconos / Números)
+        sidebar.classList.remove('w-64');
+        sidebar.classList.add('w-20');
+        mainContent.classList.remove('md:ml-64');
+        mainContent.classList.add('md:ml-20');
+        collapseIcon.style.transform = 'rotate(180deg)';
+
+        // Ocultar etiquetas de texto
+        textElements.forEach(el => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateX(-10px)';
+          setTimeout(() => {
+            if (isCollapsed) el.style.display = 'none';
+          }, 200);
+        });
+      } else {
+        // Modo Expandido (Completo)
+        sidebar.classList.remove('w-20');
+        sidebar.classList.add('w-64');
+        mainContent.classList.remove('md:ml-20');
+        mainContent.classList.add('md:ml-64');
+        collapseIcon.style.transform = 'rotate(0deg)';
+
+        // Mostrar etiquetas de texto
+        textElements.forEach(el => {
+          el.style.display = 'block';
+          setTimeout(() => {
+            el.style.opacity = '1';
+            el.style.transform = 'translateX(0)';
+          }, 50);
+        });
+      }
+    }
+  </script>
+
+</body>
+</html>

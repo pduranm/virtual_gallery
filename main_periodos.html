@@ -35,6 +35,110 @@
             overflow-x: hidden;
         }
 
+        .desktop-sidebar {
+            display: none;
+            transition: width 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .desktop-sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px;
+            border-left: 2px solid transparent;
+            color: #525252;
+            font-family: var(--font-serif-display);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            line-height: 1rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .desktop-sidebar-header-row {
+            display: flex;
+            height: var(--header-height);
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px 0 24px;
+            border-bottom: 1px solid var(--color-light);
+        }
+
+        .desktop-sidebar-header {
+            overflow: hidden;
+            color: var(--color-primary);
+            font-family: var(--font-serif-display);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .sidebar-collapse-button {
+            flex: 0 0 auto;
+            padding: 4px;
+            border: 0;
+            background: transparent;
+            color: #a3a3a3;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .sidebar-collapse-button:hover {
+            color: var(--color-secondary);
+        }
+
+        .sidebar-collapse-button svg {
+            display: block;
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s;
+        }
+
+        .desktop-sidebar a:hover {
+            background: #fafafa;
+            border-left-color: var(--color-light);
+            color: var(--color-primary);
+        }
+
+        .desktop-sidebar a[aria-current="page"] {
+            background: #fafafa;
+            border-left-color: var(--color-secondary);
+            color: var(--color-secondary);
+            font-weight: 700;
+        }
+
+        .desktop-sidebar-number {
+            width: 24px;
+            color: #a3a3a3;
+            font-size: 0.875rem;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .mobile-menu-button {
+            display: none;
+            position: absolute;
+            left: 20px;
+            width: 30px;
+            height: 24px;
+            padding: 2px 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .mobile-menu-button span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            margin: 4px 0;
+            background: var(--color-primary);
+        }
+
         /* --- HEADER STYLES --- */
         .main-header {
             position: fixed;
@@ -416,6 +520,104 @@
             color: #fff;
         }
 
+        .main-header-simple {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(255, 255, 255, 0.98);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Centrado para que sea responsive y limpio */
+            padding: 0 20px;
+            border-bottom: 1px solid #eee;
+            z-index: 2000;
+        }
+
+        @media (min-width: 901px) {
+            .desktop-sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                z-index: 2100;
+                display: flex;
+                width: 256px;
+                height: 100vh;
+                flex-direction: column;
+                justify-content: space-between;
+                background: #fff;
+                border-right: 1px solid var(--color-light);
+                box-shadow: 4px 0 24px rgba(0, 0, 0, 0.02);
+                transition: width 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+            }
+
+            .desktop-sidebar nav {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                padding: 24px 12px;
+            }
+
+            .desktop-sidebar-footer {
+                padding: 16px;
+                border-top: 1px solid var(--color-light);
+                color: var(--color-secondary);
+                font-family: var(--font-serif-display);
+                font-size: 0.68rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+            }
+
+            .desktop-sidebar.collapsed {
+                width: 80px;
+            }
+
+            .desktop-sidebar.collapsed .desktop-sidebar-header-row {
+                justify-content: center;
+                padding: 0;
+            }
+
+            .desktop-sidebar.collapsed .desktop-sidebar-header,
+            .desktop-sidebar.collapsed .desktop-sidebar-label,
+            .desktop-sidebar.collapsed .desktop-sidebar-footer {
+                display: none;
+            }
+
+            .desktop-sidebar.collapsed .desktop-sidebar nav {
+                padding-right: 8px;
+                padding-left: 8px;
+            }
+
+            .desktop-sidebar.collapsed nav a {
+                justify-content: center;
+                padding-right: 0;
+                padding-left: 0;
+            }
+
+            .desktop-sidebar.collapsed .sidebar-collapse-button svg {
+                transform: rotate(180deg);
+            }
+
+            .main-header-simple {
+                display: none;
+            }
+
+            .main-content {
+                width: calc(100% - 256px);
+                max-width: none;
+                margin-top: 0;
+                margin-left: 256px;
+                margin-right: 0;
+                transition: width 0.4s cubic-bezier(0.2, 1, 0.3, 1), margin-left 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+            }
+
+            .main-content.sidebar-collapsed {
+                width: calc(100% - 80px);
+                margin-left: 80px;
+            }
+        }
+
         /* Mobile Responsive */
         @media (max-width: 900px) {
             .nav-container {
@@ -424,6 +626,10 @@
 
             .menu-toggle {
                 display: flex;
+            }
+
+            .mobile-menu-button {
+                display: block;
             }
 
             .main-header {
@@ -464,50 +670,35 @@
 
     <div class="site-overlay" id="siteOverlay"></div>
 
-    <header class="main-header">
-        <button class="menu-toggle" id="mobileMenuBtn" aria-label="Abrir menú">
+    <aside class="desktop-sidebar" aria-label="Navegación principal">
+        <div>
+            <div class="desktop-sidebar-header-row">
+                <a class="desktop-sidebar-header" href="main.html">VIRTUAL GALLERY</a>
+                <button class="sidebar-collapse-button" id="sidebarCollapseBtn" type="button"
+                    aria-label="Plegar barra lateral" aria-expanded="true" title="Plegar barra lateral">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path>
+                    </svg>
+                </button>
+            </div>
+            <nav>
+                <a href="main.html"><span class="desktop-sidebar-number">◆</span><span class="desktop-sidebar-label">Página Principal</span></a>
+                <a href="main_periodos.html" aria-current="page"><span class="desktop-sidebar-number">01</span><span class="desktop-sidebar-label">Periodos</span></a>
+                <a href="artistList.html"><span class="desktop-sidebar-number">02</span><span class="desktop-sidebar-label">Artistas</span></a>
+                <a href="escuelas/tree_hudson.html"><span class="desktop-sidebar-number">03</span><span class="desktop-sidebar-label">Influencias</span></a>
+                <a href="article_grid.html"><span class="desktop-sidebar-number">04</span><span class="desktop-sidebar-label">Artículos</span></a>
+                <a href="full_catalogo.html"><span class="desktop-sidebar-number">05</span><span class="desktop-sidebar-label">Catálogo completo</span></a>
+            </nav>
+        </div>
+        <div class="desktop-sidebar-footer">2026 · v.0.21</div>
+    </aside>
+
+    <header class="main-header-simple">
+        <button class="mobile-menu-button" id="mobileMenuBtn" type="button" aria-label="Abrir menú" aria-expanded="false">
             <span></span><span></span><span></span>
         </button>
-
-        <div class="logo">
-            <a href="./main.html">VIRTUAL GALLERY</a>
-        </div>
-
-        <nav class="nav-container">
-            <div class="nav-item">
-                <a href="artistList.html" class="nav-link">Artistas</a>
-                <div class="mega-menu">
-                    <div class="mega-menu-content">
-                        <div class="menu-column">
-                            <h3>CRONOLOGÍA</h3>
-                            <ul>
-                                <li><a href="#">Renacimiento</a></li>
-                                <li><a href="#">Barroco</a></li>
-                                <li><a href="periodos/impresionismo.html">Impresionismo</a></li>
-                                <li><a href="#">Vanguardias</a></li>
-                            </ul>
-                        </div>
-                        <div class="menu-column">
-                            <h3>DESTACADOS</h3>
-                            <ul>
-                                <li><a href="artistas/monet/monet.html">Claude Monet</a></li>
-                                <li><a href="artistas/rembrandt/rembrandt.html">Rembrandt</a></li>
-                                <li><a href="artistas/goya/goya.html">Francisco Goya</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="nav-item">
-                <a href="#" class="nav-link active">Periodos</a>
-            </div>
-            <div class="nav-item">
-                <a href="main.html" class="nav-link">Colección</a>
-            </div>
-            <div class="nav-item">
-                <a href="contacto.html" class="nav-link">Sobre Nosotros</a>
-            </div>
-        </nav>
+        <div class="logo"><a href="/main.html">VIRTUAL GALLERY</a></div>
     </header>
 
     <main class="main-content">
@@ -623,6 +814,19 @@
     </div>
 
     <script>
+        const desktopSidebar = document.querySelector('.desktop-sidebar');
+        const sidebarCollapseBtn = document.getElementById('sidebarCollapseBtn');
+        const periodContent = document.querySelector('.main-content');
+
+        sidebarCollapseBtn.addEventListener('click', () => {
+            const isExpanded = sidebarCollapseBtn.getAttribute('aria-expanded') === 'true';
+            desktopSidebar.classList.toggle('collapsed', isExpanded);
+            periodContent.classList.toggle('sidebar-collapsed', isExpanded);
+            sidebarCollapseBtn.setAttribute('aria-expanded', String(!isExpanded));
+            sidebarCollapseBtn.setAttribute('aria-label', isExpanded ? 'Expandir barra lateral' : 'Plegar barra lateral');
+            sidebarCollapseBtn.title = isExpanded ? 'Expandir barra lateral' : 'Plegar barra lateral';
+        });
+
         // LÓGICA DESKTOP
         const navItems = document.querySelectorAll('.nav-item');
         const overlay = document.getElementById('siteOverlay');
@@ -646,8 +850,10 @@
 
         function toggleMenu() {
             sidebar.classList.toggle('active');
+            const isOpen = sidebar.classList.contains('active');
 
-            if (sidebar.classList.contains('active')) {
+            mobileBtn.setAttribute('aria-expanded', String(isOpen));
+            if (isOpen) {
                 overlay.style.opacity = '1';
                 overlay.style.pointerEvents = 'auto';
             } else {
@@ -662,6 +868,7 @@
         // Cerrar al hacer click fuera
         overlay.addEventListener('click', () => {
             sidebar.classList.remove('active');
+            mobileBtn.setAttribute('aria-expanded', 'false');
             overlay.style.opacity = '0';
             overlay.style.pointerEvents = 'none';
         });

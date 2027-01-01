@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genealogía de movimientos - Virtual Gallery</title>
+
+  <!-- Google Fonts requeridas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vgPrimary: '#1a1a1a',
+            vgSecondary: '#b58d53',
+            vgBackground: '#fdfdfd',
+            vgLight: '#e6e6e6',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            body: ['Lora', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --color-primary: #1a1a1a;
+      --color-secondary: #b58d53;
+      --color-background: #fdfdfd;
+      --color-light: #e6e6e6;
+      --font-serif-display: 'Cinzel', serif;
+      --font-serif-body: 'Lora', serif;
+      --header-height: 80px;
+      --transition-smooth: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+    }
+
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-serif-body);
+      background-color: var(--color-background);
+      color: var(--color-primary);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .sidebar-transition {
+      transition: width 0.4s cubic-bezier(0.2, 1, 0.3, 1), transform 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+    }
+
+    .nav-label-transition {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    /* --- MAIN CONTENT & ENCABEZADO --- */
+    .main-content {
+      flex: 1;
+      min-height: 100vh;
+      width: 100%;
+      padding: 60px 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .tree-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .tree-header h2 {
+      font-family: var(--font-serif-display);
+      font-size: 2.4rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      color: var(--color-primary);
+    }
+
+    .tree-header p {
+      font-size: 1.05rem;
+      color: #666;
+      max-width: 750px;
+      margin: 0 auto;
+      font-style: italic;
+    }
+
+    /* --- CRONOLOGÍA GENEALÓGICA DE MOVIMIENTOS --- */
+    .movement-tree-wrapper {
+      width: 100%;
+      padding: 20px 0;
+    }
+
+    .movement-tree {
+      --timeline-label-width: 250px;
+      --timeline-gap: 52px;
+      --timeline-axis: 276px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      padding: 0;
+    }
+
+    .movement-tree::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--timeline-axis);
+      border-left: 2px solid var(--color-secondary);
+    }
+
+    .movement-branch {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--timeline-label-width) minmax(0, 1fr);
+      align-items: start;
+      gap: var(--timeline-gap);
+      padding: 18px 0;
+      border-bottom: 1px solid var(--color-light);
+    }
+
+    .movement-branch::before {
+      content: '';
+      position: absolute;
+      top: 39px;
+      left: var(--timeline-axis);
+      width: calc(var(--timeline-gap) / 2);
+      border-top: 2px solid var(--color-secondary);
+    }
+
+    .movement-date {
+      position: relative;
+      min-height: 44px;
+      margin: 0;
+      padding: 4px 0;
+      color: var(--color-secondary);
+      font-family: var(--font-serif-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .movement-date::after {
+      content: '';
+      position: absolute;
+      top: 14px;
+      right: -32px;
+      z-index: 1;
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--color-secondary);
+      border-radius: 50%;
+      background: var(--color-background);
+    }
+
+    .movement-nodes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .movement-node {
+      display: flex;
+      min-height: 88px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 10px;
+      border: 1px solid #e2e2e2;
+      border-radius: 2px;
+      background: #fff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+      color: var(--color-primary);
+      text-align: center;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .movement-node:hover {
+      transform: translateY(-3px);
+      border-color: var(--color-secondary);
+      box-shadow: 0 8px 25px rgba(181, 141, 83, 0.2);
+    }
+
+    .movement-node:hover .movement-name {
+      color: var(--color-secondary);
+    }
+
+    .movement-name {
+      font-family: var(--font-serif-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+
+    .movement-description {
+      font-family: var(--font-serif-body);
+      font-size: 0.72rem;
+      color: #888;
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 900px) {
+      .main-content {
+        padding: 40px 24px;
+      }
+
+      .tree-header h2 {
+        font-size: 1.8rem;
+      }
+
+      .movement-tree {
+        --timeline-label-width: 145px;
+        --timeline-gap: 36px;
+        --timeline-axis: 163px;
+      }
+
+      .movement-branch {
+        padding: 14px 0;
+      }
+
+      .movement-branch::before {
+        top: 35px;
+      }
+
+      .movement-date {
+        min-height: auto;
+        padding-right: 2px;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+      }
+
+      .movement-date::after {
+        top: 10px;
+        right: -24px;
+      }
+
+      .movement-nodes {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .movement-node {
+        min-height: 72px;
+        padding: 10px 8px;
+      }
+
+      .movement-name {
+        font-size: 0.82rem;
+        letter-spacing: 0.5px;
+      }
+
+      .movement-description {
+        font-size: 0.66rem;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .main-content {
+        padding: 32px 12px;
+      }
+
+      .movement-tree {
+        --timeline-label-width: 105px;
+        --timeline-gap: 28px;
+        --timeline-axis: 119px;
+      }
+
+      .movement-date {
+        font-size: 0.7rem;
+        letter-spacing: 0.4px;
+      }
+
+      .movement-date::after {
+        right: -20px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-vgBackground text-vgPrimary font-body antialiased selection:bg-vgSecondary selection:text-white flex min-h-screen overflow-x-hidden">
+  <aside
+    id="sidebar"
+    class="sidebar-transition hidden md:flex flex-col justify-between fixed top-0 left-0 h-screen z-50 bg-white border-r border-vgLight w-64 shadow-[4px_0_24px_rgba(0,0,0,0.02)] select-none"
+  >
+    <div>
+      <div class="h-20 border-b border-vgLight flex items-center justify-between px-6">
+        <a href="../main.html" class="flex items-center gap-3 overflow-hidden">
+          <span class="sidebar-text nav-label-transition font-display text-base font-bold tracking-widest text-vgPrimary uppercase whitespace-nowrap">
+            Virtual Gallery
+          </span>
+        </a>
+        <button
+          onclick="toggleSidebar()"
+          id="collapse-btn"
+          type="button"
+          aria-label="Plegar barra lateral"
+          class="text-neutral-400 hover:text-vgSecondary transition-colors p-1"
+        >
+          <svg class="w-5 h-5 transition-transform duration-300" id="collapse-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path>
+          </svg>
+        </button>
+      </div>
+      <nav class="py-6 flex flex-col gap-1.5 px-3" aria-label="Navegación principal">
+        <a href="../main.html" class="flex items-center gap-4 px-3 py-3 rounded-sm border-l-2 border-transparent text-neutral-600 hover:text-vgPrimary hover:bg-neutral-50 hover:border-vgLight font-display text-xs uppercase tracking-widest font-semibold group transition-all">
+          <span class="w-6 text-center text-sm text-neutral-400 group-hover:text-vgSecondary transition-colors font-display">◆</span>
+          <span class="sidebar-text nav-label-transition whitespace-nowrap">Página Principal</span>
+        </a>
+        <a href="../main_periodos.html" class="flex items-center gap-4 px-3 py-3 rounded-sm border-l-2 border-transparent text-neutral-600 hover:text-vgPrimary hover:bg-neutral-50 hover:border-vgLight font-display text-xs uppercase tracking-widest font-semibold group transition-all">
+          <span class="w-6 text-center text-sm text-neutral-400 group-hover:text-vgSecondary transition-colors font-display">01</span>
+          <span class="sidebar-text nav-label-transition whitespace-nowrap">Periodos</span>
+        </a>
+        <a href="../artistList.html" aria-current="page" class="flex items-center gap-4 px-3 py-3 rounded-sm border-l-2 border-vgSecondary bg-[#fafafa] text-vgSecondary font-display text-xs uppercase tracking-widest font-bold group transition-all">
+          <span class="w-6 text-center text-sm font-display">02</span>
+          <span class="sidebar-text nav-label-transition whitespace-nowrap">Artistas</span>
+        </a>
+        <a href="../escuelas/rio-hudson/tree_hudson.html" class="flex items-center gap-4 px-3 py-3 rounded-sm border-l-2 border-transparent text-neutral-600 hover:text-vgPrimary hover:bg-neutral-50 hover:border-vgLight font-display text-xs uppercase tracking-widest font-semibold group transition-all">
+          <span class="w-6 text-center text-sm text-neutral-400 group-hover:text-vgSecondary transition-colors font-display">03</span>
+          <span class="sidebar-text nav-label-transition whitespace-nowrap">Influencias</span>
+        </a>
+        <a href="../article_grid.html" class="flex items-center gap-4 px-3 py-3 rounded-sm border-l-2 border-transparent text-neutral-600 hover:text-vgPrimary hover:bg-neutral-50 hover:border-vgLight font-display text-xs uppercase tracking-widest font-semibold group transition-all">
+          <span class="w-6 text-center text-sm text-neutral-400 group-hover:text-vgSecondary transition-colors font-display">04</span>
+          <span class="sidebar-text nav-label-transition whitespace-nowrap">Artículos</span>
+        </a>
+        <a href="../full_catalogo.html" class="flex items-center gap-4 px-3 py-3 rounded-sm border-l-2 border-transparent text-neutral-600 hover:text-vgPrimary hover:bg-neutral-50 hover:border-vgLight font-display text-xs uppercase tracking-widest font-semibold group transition-all">
+          <span class="w-6 text-center text-sm text-neutral-400 group-hover:text-vgSecondary transition-colors font-display">05</span>
+          <span class="sidebar-text nav-label-transition whitespace-nowrap">Catálogo completo</span>
+        </a>
+      </nav>
+    </div>
+    <div class="p-4 border-t border-vgLight text-[0.68rem] font-display uppercase tracking-widest text-neutral-400 overflow-hidden whitespace-nowrap">
+      <span class="sidebar-text text-vgSecondary block">2026 • v.0.21</span>
+    </div>
+  </aside>
+
+  <div id="main-content" class="flex-1 md:ml-64 transition-all duration-400 min-h-screen flex flex-col">
+  <main class="main-content">
+    
+    <div class="tree-header">
+      <h2>Genealogía de movimientos artísticos</h2>
+      <p>Recorrido cronológico por los movimientos y períodos mencionados en la Virtual Gallery. Las conexiones resumen influencias y cambios de época, no una sucesión rígida.</p>
+    </div>
+
+    <div class="movement-tree-wrapper">
+      <div class="movement-tree" aria-label="Árbol genealógico de movimientos artísticos">
+        <section class="movement-branch" aria-labelledby="date-renaissance">
+          <h3 class="movement-date" id="date-renaissance">Siglos XV–XVI</h3>
+          <div class="movement-nodes">
+            <div class="movement-node">
+              <span class="movement-name">Renacimiento</span>
+              <span class="movement-description">Recuperación del arte clásico y estudio de la perspectiva</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="movement-branch" aria-labelledby="date-baroque">
+          <h3 class="movement-date" id="date-baroque">Siglos XVII–XVIII</h3>
+          <div class="movement-nodes">
+            <div class="movement-node">
+              <span class="movement-name">Barroco</span>
+              <span class="movement-description">Dramatismo, movimiento y contrastes de luz</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="movement-branch" aria-labelledby="date-neoclassicism">
+          <h3 class="movement-date" id="date-neoclassicism">1750–1830</h3>
+          <div class="movement-nodes">
+            <div class="movement-node">
+              <span class="movement-name">Neoclasicismo</span>
+              <span class="movement-description">Retorno al orden, la razón y los modelos clásicos</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="movement-branch" aria-labelledby="date-romanticism">
+          <h3 class="movement-date" id="date-romanticism">1790–1850</h3>
+          <div class="movement-nodes">
+            <a href="../periodos/romanticismo.html" class="movement-node">
+              <span class="movement-name">Romanticismo</span>
+              <span class="movement-description">Subjetividad, emoción y libertad creadora</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="movement-branch" aria-labelledby="date-barbizon">
+          <h3 class="movement-date" id="date-barbizon">Siglo XIX</h3>
+          <div class="movement-nodes">
+            <div class="movement-node">
+              <span class="movement-name">Escuela de Barbizon</span>
+              <span class="movement-description">Paisaje naturalista y pintura al aire libre</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="movement-branch" aria-labelledby="date-realism">
+          <h3 class="movement-date" id="date-realism">1830–1870</h3>
+          <div class="movement-nodes">
+            <a href="../periodos/realismo.html" class="movement-node">
+              <span class="movement-name">Realismo</span>
+              <span class="movement-description">Representación directa de la vida contemporánea</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="movement-branch" aria-labelledby="date-impressionism">
+          <h3 class="movement-date" id="date-impressionism">1860–1890</h3>
+          <div class="movement-nodes">
+            <a href="../periodos/impresionismo.html" class="movement-node">
+              <span class="movement-name">Impresionismo</span>
+              <span class="movement-description">Luz cambiante, color y captación del instante</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </main>
+
+  </div>
+  <script>
+    let isCollapsed = false;
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const mainContent = document.getElementById('main-content');
+      const collapseIcon = document.getElementById('collapse-icon');
+      const textElements = document.querySelectorAll('.sidebar-text');
+
+      isCollapsed = !isCollapsed;
+
+      if (isCollapsed) {
+        sidebar.classList.remove('w-64');
+        sidebar.classList.add('w-20');
+        mainContent.classList.remove('md:ml-64');
+        mainContent.classList.add('md:ml-20');
+        collapseIcon.style.transform = 'rotate(180deg)';
+
+        textElements.forEach(el => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateX(-10px)';
+          setTimeout(() => {
+            if (isCollapsed) el.style.display = 'none';
+          }, 200);
+        });
+      } else {
+        sidebar.classList.remove('w-20');
+        sidebar.classList.add('w-64');
+        mainContent.classList.remove('md:ml-20');
+        mainContent.classList.add('md:ml-64');
+        collapseIcon.style.transform = 'rotate(0deg)';
+
+        textElements.forEach(el => {
+          el.style.display = 'block';
+          setTimeout(() => {
+            el.style.opacity = '1';
+            el.style.transform = 'translateX(0)';
+          }, 50);
+        });
+      }
+    }
+  </script>
+</body>
+</html>
